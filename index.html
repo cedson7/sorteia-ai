@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sorteia Aí</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#0d0620}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:#fff;min-height:100vh;
+    background:
+      radial-gradient(600px 400px at 110% -5%,rgba(255,122,24,.42),transparent 60%),
+      radial-gradient(700px 500px at -20% 15%,rgba(217,70,239,.36),transparent 60%),
+      radial-gradient(800px 600px at 50% 115%,rgba(124,58,237,.5),transparent 65%),
+      linear-gradient(160deg,#1b0b38 0%,#14092b 55%,#0d0620 100%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 104px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .logo{font-size:38px;font-weight:900;letter-spacing:-1px;margin:10px 0 2px;line-height:1.05;display:flex;align-items:center;gap:10px}
+  .logo svg{width:42px;height:42px;flex:0 0 42px}
+  .logo .grad{background:linear-gradient(92deg,#c084fc,#f472b6 55%,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:#d8ccff;font-size:16px;margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mode{
+    border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:14px;min-height:104px;
+    background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.035));
+    color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:0 8px 20px rgba(0,0,0,.26);
+    transition:transform .12s ease;
+  }
+  .mode:active{transform:scale(.965)}
+  .mode .ico{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+  .mode .ico svg{width:26px;height:26px}
+  .mode .t{font-size:19px;font-weight:800;display:block;letter-spacing:-.2px}
+  .mode .d{font-size:13px;color:#cfc2f5;display:block;margin-top:3px;line-height:1.35}
+  .rowbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .pill{
+    min-height:54px;border-radius:17px;border:1px solid rgba(255,255,255,.2);cursor:pointer;font:inherit;
+    background:rgba(255,255,255,.07);color:#fff;font-size:16.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .pill svg{width:20px;height:20px}
+  .pill.pro{background:linear-gradient(92deg,#7c3aed,#db2777 60%,#ea580c);border:none}
+  .pill:active{transform:scale(.97)}
+  .disclaimer{color:#a99bd6;font-size:13px;line-height:1.5;text-align:center;margin:20px 8px 0}
+  .adslot{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));
+    width:min(484px,calc(100% - 24px));min-height:60px;border-radius:16px;z-index:20;
+    border:2px dashed rgba(255,255,255,.32);background:rgba(20,9,43,.88);
+    display:flex;align-items:center;justify-content:center;color:#cbbcf5;font-size:15px;font-weight:600;
+    backdrop-filter:blur(6px);
+  }
+  .topbar{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+  .back{
+    width:50px;height:50px;flex:0 0 50px;border-radius:15px;border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08);color:#fff;font-size:24px;cursor:pointer;
+  }
+  .topbar h1{font-size:28px;margin:0;font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+  .topbar h1 svg{width:30px;height:30px}
+  .card{
+    background:linear-gradient(155deg,rgba(255,255,255,.105),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:16px;margin-bottom:14px;
+    box-shadow:0 8px 22px rgba(0,0,0,.24);
+  }
+  label.lbl{display:block;font-size:15px;font-weight:700;color:#e6dcff;margin:0 0 8px}
+  textarea,input[type=number],input[type=text],select{
+    width:100%;border-radius:15px;border:1px solid rgba(255,255,255,.22);background:rgba(10,4,28,.55);
+    color:#fff;font:inherit;font-size:17px;padding:13px;outline:none;
+  }
+  select option{color:#1b0b38}
+  textarea{min-height:132px;resize:vertical;line-height:1.5}
+  textarea:focus,input:focus,select:focus{border-color:#f472b6}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .check{display:flex;align-items:center;gap:12px;font-size:16.5px;font-weight:600;padding:8px 2px;cursor:pointer}
+  .check input{width:26px;height:26px;flex:0 0 26px;accent-color:#db2777}
+  .bigbtn{
+    width:100%;min-height:62px;border:none;border-radius:19px;cursor:pointer;font:inherit;
+    background:linear-gradient(92deg,#7c3aed,#db2777 55%,#f97316);color:#fff;
+    font-size:20.5px;font-weight:900;box-shadow:0 12px 28px rgba(219,39,119,.36);margin:4px 0 11px;
+    transition:transform .12s ease;
+  }
+  .bigbtn:active{transform:scale(.98)}
+  .bigbtn:disabled{opacity:.45;box-shadow:none}
+  .ghostbtn{
+    width:100%;min-height:54px;border-radius:17px;cursor:pointer;font:inherit;margin-bottom:10px;
+    border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:16.5px;font-weight:700;
+  }
+  .ghostbtn:active{transform:scale(.98)}
+  .result{
+    display:none;text-align:center;border-radius:24px;padding:26px 16px;margin-bottom:14px;
+    background:linear-gradient(150deg,rgba(124,58,237,.55),rgba(219,39,119,.45) 60%,rgba(249,115,22,.45));
+    border:1px solid rgba(255,255,255,.32);box-shadow:0 16px 36px rgba(0,0,0,.32);
+  }
+  .result.show{display:block;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}
+  .result .cap{font-size:13.5px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:#ffe4f1}
+  .result .val{font-size:44px;font-weight:900;line-height:1.18;margin:8px 0 2px;word-break:break-word}
+  .result .val.small{font-size:24px;text-align:left;line-height:1.55}
+  .shufflebox{display:none;text-align:center;font-size:36px;font-weight:900;padding:30px 10px;color:#fbcfe8;min-height:104px}
+  .shufflebox.show{display:block}
+  .hint{color:#bcaee6;font-size:14px;line-height:1.55;margin:8px 2px 0}
+  .err{display:none;background:rgba(220,38,38,.24);border:1px solid rgba(248,113,113,.6);color:#fecaca;
+    border-radius:14px;padding:12px 14px;font-size:15.5px;font-weight:600;margin-bottom:14px;line-height:1.45}
+  .err.show{display:block}
+  .warnbox{background:rgba(217,119,6,.18);border:1px solid rgba(251,191,36,.55);color:#fde68a;
+    border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600;line-height:1.5;margin-bottom:14px}
+  .okbox{background:rgba(22,163,74,.16);border:1px solid rgba(74,222,128,.45);color:#bbf7d0;
+    border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600;line-height:1.5;margin-bottom:14px}
+  .wheelbox{position:relative;width:min(340px,88vw);margin:6px auto 14px}
+  .wheelbox canvas{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .pointer{
+    position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;
+    width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:30px solid #fff;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));
+  }
+  .bingo-ball{
+    width:118px;height:118px;margin:4px auto 14px;border-radius:50%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#fff,#fbcfe8 38%,#db2777 78%);
+    color:#831843;box-shadow:0 14px 30px rgba(219,39,119,.45);
+  }
+  .bingo-ball .letter{font-size:20px;font-weight:900;letter-spacing:2px}
+  .bingo-ball .num{font-size:52px;font-weight:900;line-height:1}
+  .bingo-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+  .bingo-grid span{
+    aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;
+    background:rgba(255,255,255,.07);color:#9d8fd0;font-size:12.5px;font-weight:700;
+  }
+  .bingo-grid span.on{background:linear-gradient(140deg,#db2777,#f97316);color:#fff}
+  .dice-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:12px 0 4px}
+  .die{
+    width:78px;height:78px;border-radius:18px;background:linear-gradient(150deg,#ffffff,#e9d5ff);
+    display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:11px;gap:2px;
+    box-shadow:0 10px 22px rgba(0,0,0,.35);
+  }
+  .die i{border-radius:50%}
+  .die i.pip{background:#4c1d95}
+  .rolling{animation:shake .5s ease}
+  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) translateY(-5px)}55%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+  .coin{
+    width:170px;height:170px;margin:16px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:34px;font-weight:900;color:#713f12;text-align:center;padding:16px;
+    background:radial-gradient(circle at 32% 28%,#fef9c3,#facc15 55%,#d97706);
+    box-shadow:0 16px 36px rgba(217,119,6,.45);border:6px solid rgba(255,255,255,.35);
+  }
+  .coin.flip{animation:flip 1s ease}
+  @keyframes flip{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(720deg) scale(1.08)}100%{transform:rotateY(1440deg) scale(1)}}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:0;background:rgba(10,4,28,.55);border:1px solid rgba(255,255,255,.2);
+    border-radius:16px;padding:5px;margin-bottom:14px}
+  .seg.three{grid-template-columns:1fr 1fr 1fr}
+  .seg button{min-height:50px;border:none;border-radius:12px;background:transparent;color:#cfc2f5;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;padding:6px 4px;line-height:1.25}
+  .seg button.on{background:linear-gradient(92deg,#7c3aed,#db2777);color:#fff}
+  .hist-item{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .hist-item:last-child{border-bottom:none}
+  .hist-item .m{font-weight:800;font-size:16.5px}
+  .hist-item .r{color:#e9e2ff;font-size:16px;margin:2px 0;word-break:break-word}
+  .hist-item .w{color:#a99bd6;font-size:13px}
+  .pro-feat{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:17px}
+  .pro-feat:last-child{border-bottom:none}
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:60;opacity:0;pointer-events:none;
+    background:#fff;color:#2e1065;font-weight:800;font-size:16px;border-radius:14px;padding:13px 20px;
+    box-shadow:0 12px 30px rgba(0,0,0,.4);transition:.25s;max-width:calc(100% - 40px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none}
+
+  /* Chips de jogadores / participantes */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:7px 8px 7px 14px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;
+    font-size:16px;font-weight:700;cursor:pointer;
+  }
+  .chip .star{
+    width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.1);font-size:18px;color:#a99bd6;flex:0 0 34px;
+  }
+  .chip.seed{border-color:rgba(250,204,21,.75);background:rgba(250,204,21,.14)}
+  .chip.seed .star{background:linear-gradient(140deg,#facc15,#f97316);color:#fff}
+  .chip.sel{border-color:#f472b6;background:rgba(219,39,119,.28)}
+  .chip .x{color:#bcaee6;font-size:15px;padding:0 4px}
+  .counter{font-size:15.5px;font-weight:800;color:#fde68a;margin:12px 2px 0}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 2px}
+  .stepper button{
+    width:58px;height:58px;border-radius:18px;border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.09);color:#fff;font-size:30px;font-weight:900;cursor:pointer;font:inherit;
+  }
+  .stepper button:active{transform:scale(.94)}
+  .stepper .n{font-size:52px;font-weight:900;min-width:76px;text-align:center;line-height:1}
+  .preview{
+    background:rgba(10,4,28,.5);border:1px solid rgba(255,255,255,.16);border-radius:16px;
+    padding:14px;font-size:16.5px;line-height:1.55;text-align:center;color:#efe9ff;
+  }
+  .preview b{color:#fff}
+  .preview .sizes{font-size:21px;font-weight:900;letter-spacing:.5px;margin-top:4px}
+  .teamcard{border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 10px 24px rgba(0,0,0,.28);animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+  .teamcard .thead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .teamcard .dot{width:22px;height:22px;border-radius:50%;flex:0 0 22px;border:2px solid rgba(255,255,255,.7)}
+  .teamcard input.tname{
+    flex:1;background:transparent;border:none;border-bottom:1px dashed rgba(255,255,255,.45);
+    color:#fff;font:inherit;font-size:20px;font-weight:900;padding:2px 2px 5px;outline:none;min-width:0;
+  }
+  .teamcard .tcount{font-size:14px;font-weight:800;color:rgba(255,255,255,.85)}
+  .teamcard ul{list-style:none;margin:0;padding:0}
+  .teamcard li{font-size:18px;font-weight:650;padding:5px 0;display:flex;gap:8px;align-items:center}
+  .teamcard li .marks{margin-left:auto;font-size:17px}
+  .reserve-card{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.35)}
+  .groupcard{border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;margin-bottom:12px;background:rgba(10,4,28,.4)}
+  .groupcard .ghead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .groupcard .gtitle{font-weight:900;font-size:17px;flex:1}
+  .tagbtn{min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.07);color:#e6dcff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+  .tagbtn.on{background:linear-gradient(92deg,#7c3aed,#db2777);color:#fff;border:none}
+  .delbtn{width:40px;height:40px;border-radius:12px;border:1px solid rgba(248,113,113,.5);
+    background:rgba(220,38,38,.16);color:#fecaca;font-size:17px;cursor:pointer;flex:0 0 40px}
+  .ruleitem{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px;font-weight:650}
+  .ruleitem:last-child{border-bottom:none}
+  .ruleitem span{flex:1;line-height:1.4}
+  .sendrow{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .sendrow:last-child{border-bottom:none}
+  .sendrow .who{flex:1;min-width:0}
+  .sendrow .who .nm{font-size:18px;font-weight:800;word-break:break-word}
+  .sendrow .who .st{font-size:13.5px;color:#a99bd6;font-weight:700;margin-top:2px}
+  .sendrow .who .st.done{color:#86efac}
+  .sendbtn{min-height:50px;padding:8px 18px;border-radius:15px;border:none;cursor:pointer;font:inherit;
+    background:linear-gradient(92deg,#16a34a,#22c55e);color:#fff;font-size:16px;font-weight:900;flex:0 0 auto}
+  .sendbtn.again{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)}
+  .reveal-hero{text-align:center;padding:26px 10px 6px}
+  .reveal-hero .gift{font-size:84px;line-height:1.1}
+  .reveal-hero h2{font-size:27px;margin:10px 0 6px;font-weight:900;line-height:1.3}
+  .reveal-hero p{color:#d8ccff;font-size:16.5px;line-height:1.55;margin:0 8px}
+  .holdwrap{display:flex;justify-content:center;margin:24px 0 8px}
+  .holdbtn{
+    --p:0;position:relative;width:172px;height:172px;border-radius:50%;border:none;cursor:pointer;font:inherit;
+    background:
+      conic-gradient(#f472b6 calc(var(--p)*1turn),rgba(255,255,255,.14) 0);
+    color:#fff;padding:10px;touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  .holdbtn .inner{
+    width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;gap:4px;
+    align-items:center;justify-content:center;text-align:center;padding:16px;
+    background:linear-gradient(150deg,#7c3aed,#db2777 60%,#f97316);
+    font-size:19px;font-weight:900;line-height:1.3;
+  }
+  .holdbtn:active .inner{transform:scale(.97)}
+  .linkbtn{background:none;border:none;color:#f9a8d4;font:inherit;font-size:16px;font-weight:800;
+    text-decoration:underline;cursor:pointer;padding:12px;display:block;margin:0 auto}
+  @media (prefers-reduced-motion: reduce){
+    .screen,.result.show,.teamcard,.coin.flip,.rolling{animation:none!important}
+    .mode,.bigbtn,.pill,.ghostbtn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones SVG originais, mesma linguagem visual -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wheel" viewBox="0 0 48 48">
+      <circle cx="24" cy="22" r="16" fill="none" stroke="currentColor" stroke-width="3.4"/>
+      <path d="M24 6v32M8 22h32M12.7 10.7l22.6 22.6M35.3 10.7L12.7 33.3" stroke="currentColor" stroke-width="2.6"/>
+      <circle cx="24" cy="22" r="4.4" fill="currentColor"/>
+      <path d="M15 44l9-9 9 9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 48 48">
+      <circle cx="17" cy="16" r="7" fill="currentColor"/>
+      <path d="M4 40c1.5-8 6.5-12 13-12s11.5 4 13 12" fill="currentColor"/>
+      <circle cx="34" cy="18" r="5.6" fill="currentColor" opacity=".65"/>
+      <path d="M33 28.6c5.4.6 9.6 4.2 11 11.4h-9.4" fill="currentColor" opacity=".65"/>
+    </symbol>
+    <symbol id="i-hash" viewBox="0 0 48 48">
+      <path d="M19 6L15 42M33 6l-4 36M8 18h34M6 31h34" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="i-teams" viewBox="0 0 48 48">
+      <path d="M24 4l16 5v12c0 11-7 18.5-16 23C15 39.5 8 32 8 21V9z" fill="none" stroke="currentColor" stroke-width="3.6"/>
+      <path d="M24 12l3.2 6.5 7.2 1-5.2 5.1 1.2 7.1L24 28.4l-6.4 3.3 1.2-7.1-5.2-5.1 7.2-1z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 48 48">
+      <rect x="7" y="19" width="34" height="8" rx="2" fill="currentColor"/>
+      <path d="M11 27h26v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z" fill="currentColor" opacity=".8"/>
+      <path d="M24 19v25" stroke="#2e1065" stroke-width="3.4"/>
+      <path d="M24 19c-7 0-11-3-11-7.4C13 8 15.8 6 18.4 7.2 21.6 8.7 24 14 24 19zm0 0c7 0 11-3 11-7.4C35 8 32.2 6 29.6 7.2 26.4 8.7 24 14 24 19z" fill="none" stroke="currentColor" stroke-width="3.2"/>
+    </symbol>
+    <symbol id="i-bingo" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="19" fill="currentColor"/>
+      <circle cx="24" cy="24" r="10.5" fill="#fff"/>
+      <text x="24" y="29.5" text-anchor="middle" font-size="14" font-weight="900" fill="#2e1065" font-family="system-ui">75</text>
+    </symbol>
+    <symbol id="i-dice" viewBox="0 0 48 48">
+      <rect x="7" y="7" width="34" height="34" rx="9" fill="currentColor"/>
+      <circle cx="16" cy="16" r="3.6" fill="#2e1065"/><circle cx="32" cy="16" r="3.6" fill="#2e1065"/>
+      <circle cx="24" cy="24" r="3.6" fill="#2e1065"/>
+      <circle cx="16" cy="32" r="3.6" fill="#2e1065"/><circle cx="32" cy="32" r="3.6" fill="#2e1065"/>
+    </symbol>
+    <symbol id="i-coin" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="19" fill="currentColor"/>
+      <circle cx="24" cy="24" r="13.5" fill="none" stroke="#2e1065" stroke-width="2.6" opacity=".55"/>
+      <text x="24" y="30.5" text-anchor="middle" font-size="17" font-weight="900" fill="#2e1065" font-family="system-ui">?</text>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3.8"/>
+      <path d="M24 14v10l7 5" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 48 48">
+      <path d="M24 5l5.7 11.6L42.5 18.4l-9.3 9 2.2 12.7L24 34.1l-11.4 6 2.2-12.7-9.3-9 12.8-1.8z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <!-- INÍCIO -->
+  <section class="screen active" id="scr-home">
+    <div class="logo"><svg style="color:#f472b6"><use href="#i-wheel"/></svg><span>Sorteia <span class="grad">Aí</span></span></div>
+    <p class="tagline">Sorteios rápidos, sem cadastro e sem complicação.</p>
+    <div class="grid">
+      <button class="mode" onclick="go('names')"><span class="ico" style="background:rgba(59,130,246,.28);color:#93c5fd"><svg><use href="#i-users"/></svg></span><span class="t">Nomes</span><span class="d">Sortear ganhadores de uma lista</span></button>
+      <button class="mode" onclick="go('numbers')"><span class="ico" style="background:rgba(20,184,166,.26);color:#5eead4"><svg><use href="#i-hash"/></svg></span><span class="t">Números</span><span class="d">Dentro do intervalo que você quiser</span></button>
+      <button class="mode" onclick="go('wheel')"><span class="ico" style="background:rgba(217,70,239,.26);color:#f0abfc"><svg><use href="#i-wheel"/></svg></span><span class="t">Roleta</span><span class="d">Gire a roda e veja onde para</span></button>
+      <button class="mode" onclick="go('teams')"><span class="ico" style="background:rgba(34,197,94,.26);color:#86efac"><svg><use href="#i-teams"/></svg></span><span class="t">Times</span><span class="d">Times equilibrados, com cabeças de chave</span></button>
+      <button class="mode" onclick="go('secret')"><span class="ico" style="background:rgba(244,114,182,.26);color:#f9a8d4"><svg><use href="#i-gift"/></svg></span><span class="t">Amigo Secreto</span><span class="d">Link secreto para cada participante</span></button>
+      <button class="mode" onclick="go('bingo')"><span class="ico" style="background:rgba(249,115,22,.26);color:#fdba74"><svg><use href="#i-bingo"/></svg></span><span class="t">Bingo</span><span class="d">Pedras de 1 a 75, uma a uma</span></button>
+      <button class="mode" onclick="go('dice')"><span class="ico" style="background:rgba(139,92,246,.3);color:#c4b5fd"><svg><use href="#i-dice"/></svg></span><span class="t">Dados</span><span class="d">De 1 a 4 dados, com a soma</span></button>
+      <button class="mode" onclick="go('coin')"><span class="ico" style="background:rgba(250,204,21,.24);color:#fde047"><svg><use href="#i-coin"/></svg></span><span class="t">Cara ou Coroa</span><span class="d">E também Sim ou Não</span></button>
+    </div>
+    <div class="rowbtns">
+      <button class="pill" onclick="go('history')"><svg><use href="#i-clock"/></svg>Histórico</button>
+      <button class="pill pro" onclick="go('pro')"><svg><use href="#i-star"/></svg>Sorteia Aí Pro</button>
+    </div>
+    <p class="disclaimer">Ferramenta de sorteio para uso recreativo e organização. Não realiza apostas, não distribui prêmios nem dinheiro. Versão de teste 0.2.0.</p>
+  </section>
+
+  <!-- NOMES -->
+  <section class="screen" id="scr-names">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#93c5fd"><use href="#i-users"/></svg>Nomes</h1></div>
+    <div class="err" id="names-err"></div>
+    <div class="card">
+      <div class="field"><label class="lbl" for="names-list">Participantes (um por linha ou separados por vírgula)</label>
+      <textarea id="names-list" placeholder="Ana&#10;Bruno&#10;Carla"></textarea></div>
+      <div class="cols">
+        <div class="field"><label class="lbl" for="names-qty">Ganhadores</label>
+        <input type="number" id="names-qty" value="1" min="1" max="100" inputmode="numeric"></div>
+        <div class="field"><label class="lbl">&nbsp;</label>
+        <label class="check"><input type="checkbox" id="names-norepeat" checked> Sem repetir</label></div>
+      </div>
+      <button class="ghostbtn" onclick="saveList()">Salvar esta lista no aparelho</button>
+      <button class="ghostbtn" id="names-usaved" onclick="useSaved()" style="display:none">Usar lista salva</button>
+    </div>
+    <div class="shufflebox" id="names-shuffle">…</div>
+    <div class="result" id="names-result"><div class="cap">Temos um vencedor</div><div class="val" id="names-val"></div></div>
+    <button class="bigbtn" id="names-draw" onclick="drawNamesUI()">Sortear</button>
+    <button class="ghostbtn" id="names-share" onclick="shareLast()" style="display:none">Compartilhar resultado</button>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="screen" id="scr-numbers">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#5eead4"><use href="#i-hash"/></svg>Números</h1></div>
+    <div class="err" id="numbers-err"></div>
+    <div class="card">
+      <div class="cols3">
+        <div class="field"><label class="lbl" for="num-min">Mínimo</label>
+        <input type="number" id="num-min" value="1" inputmode="numeric"></div>
+        <div class="field"><label class="lbl" for="num-max">Máximo</label>
+        <input type="number" id="num-max" value="100" inputmode="numeric"></div>
+        <div class="field"><label class="lbl" for="num-qty">Quantidade</label>
+        <input type="number" id="num-qty" value="1" min="1" max="1000" inputmode="numeric"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="num-norepeat" checked> Sem repetir números</label>
+    </div>
+    <div class="shufflebox" id="numbers-shuffle">…</div>
+    <div class="result" id="numbers-result"><div class="cap">Resultado</div><div class="val" id="numbers-val"></div></div>
+    <button class="bigbtn" id="numbers-draw" onclick="drawNumbersUI()">Sortear</button>
+    <button class="ghostbtn" id="numbers-share" onclick="shareLast()" style="display:none">Compartilhar resultado</button>
+  </section>
+
+  <!-- ROLETA -->
+  <section class="screen" id="scr-wheel">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#f0abfc"><use href="#i-wheel"/></svg>Roleta</h1></div>
+    <div class="err" id="wheel-err"></div>
+    <div class="wheelbox"><div class="pointer"></div><canvas id="wheel-canvas" width="680" height="680"></canvas></div>
+    <div class="result" id="wheel-result"><div class="cap">Temos um vencedor</div><div class="val" id="wheel-val"></div></div>
+    <button class="bigbtn" id="wheel-spin" onclick="spinWheel()">Girar a roleta</button>
+    <button class="ghostbtn" id="wheel-share" onclick="shareLast()" style="display:none">Compartilhar resultado</button>
+    <button class="ghostbtn" id="wheel-remove" onclick="removeWheelWinner()" style="display:none">Remover sorteado e girar de novo</button>
+    <div class="card">
+      <label class="lbl" for="wheel-list">Nomes da roleta (um por linha, de 2 a 24)</label>
+      <textarea id="wheel-list" oninput="drawWheel()"></textarea>
+    </div>
+  </section>
+
+  <!-- TIMES -->
+  <section class="screen" id="scr-teams">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#86efac"><use href="#i-teams"/></svg>Times</h1></div>
+    <div class="err" id="teams-err"></div>
+    <div class="card">
+      <div class="field"><label class="lbl" for="teams-list">Jogadores (cole a lista, um por linha)</label>
+      <textarea id="teams-list" oninput="syncTeamPlayers()"></textarea>
+      <p class="hint">Toque na estrela de quem é <b>cabeça de chave</b>: eles são separados entre os times, nunca dois juntos enquanto houver time sem nenhum.</p></div>
+      <div class="chips" id="teams-chips"></div>
+      <p class="counter" id="teams-counter"></p>
+      <div style="height:10px"></div>
+      <button class="ghostbtn" onclick="saveTeamList()">Salvar jogadores e estrelas</button>
+      <button class="ghostbtn" id="teams-usaved" onclick="useSavedTeamList()" style="display:none">Usar jogadores salvos</button>
+    </div>
+    <div class="card">
+      <label class="lbl">Como você quer dividir?</label>
+      <div class="seg">
+        <button id="teams-mode-teams" class="on" onclick="setTeamsMode('teams')">Nº de times</button>
+        <button id="teams-mode-per" onclick="setTeamsMode('perTeam')">Jogadores por time</button>
+      </div>
+      <div class="stepper">
+        <button onclick="stepTeams(-1)" aria-label="Diminuir">−</button>
+        <div class="n" id="teams-value">2</div>
+        <button onclick="stepTeams(1)" aria-label="Aumentar">+</button>
+      </div>
+      <p class="hint" style="text-align:center" id="teams-value-label">times</p>
+      <div style="height:10px"></div>
+      <div class="preview" id="teams-preview"></div>
+      <div id="teams-remainder" style="display:none;margin-top:14px">
+        <label class="lbl">Sobrou gente na divisão. O que fazer?</label>
+        <div class="seg three">
+          <button id="rem-distribute" class="on" onclick="setRemainder('distribute')">Distribuir entre os times</button>
+          <button id="rem-reserves" onclick="setRemainder('reserves')">Reservas no banco</button>
+          <button id="rem-incomplete" onclick="setRemainder('incomplete')">Time incompleto</button>
+        </div>
+        <div class="warnbox" id="teams-remainder-warn" style="margin-bottom:0"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="teams-captains"> Sortear capitães 👑</label>
+      <label class="check"><input type="checkbox" id="teams-showstars" checked> Mostrar ⭐ no compartilhamento</label>
+    </div>
+    <div id="teams-result"></div>
+    <button class="bigbtn" id="teams-draw" onclick="drawTeamsUI()">Sortear times</button>
+    <button class="ghostbtn" id="teams-share" onclick="shareTeams()" style="display:none">Compartilhar times no WhatsApp</button>
+  </section>
+
+  <!-- AMIGO SECRETO -->
+  <section class="screen" id="scr-secret">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#f9a8d4"><use href="#i-gift"/></svg>Amigo Secreto</h1></div>
+    <div class="err" id="secret-err"></div>
+    <div class="card">
+      <div class="field"><label class="lbl" for="secret-event">Nome do evento (opcional)</label>
+      <input type="text" id="secret-event" placeholder="Ex.: Natal da família" maxlength="60"></div>
+      <div class="field"><label class="lbl" for="secret-list">Participantes (um por linha, no mínimo 3)</label>
+      <textarea id="secret-list" oninput="refreshSecret()"></textarea>
+      <p class="hint">Ninguém tira a si mesmo, garantido. Os pares nunca aparecem nesta tela: cada pessoa recebe um link secreto só dela.</p></div>
+    </div>
+    <div class="card">
+      <label class="lbl">Grupos que não se tiram</label>
+      <p class="hint" style="margin:0 0 12px">Casal, família, mesma casa: quem está no mesmo grupo não tira ninguém do grupo.</p>
+      <div id="secret-groups"></div>
+      <button class="ghostbtn" onclick="addSecretGroup()" style="margin-bottom:0">+ Novo grupo</button>
+    </div>
+    <div class="card">
+      <label class="lbl">Regras avançadas</label>
+      <p class="hint" style="margin:0 0 12px">Uma pessoa específica não pode tirar outra.</p>
+      <div class="cols">
+        <div class="field"><label class="lbl" for="rule-a">Quem não pode tirar</label>
+        <select id="rule-a"></select></div>
+        <div class="field"><label class="lbl" for="rule-b">Quem não pode ser tirado</label>
+        <select id="rule-b"></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="rule-both" checked> Vale nos dois sentidos (e vice-versa)</label>
+      <button class="ghostbtn" onclick="addSecretRule()">+ Adicionar regra</button>
+      <div id="secret-rules"></div>
+      <label class="check"><input type="checkbox" id="secret-avoid-swap" checked onchange="refreshSecret()"> Evitar troca direta de duplas (Ana tira Bruno e Bruno tira Ana)</label>
+    </div>
+    <div id="secret-feasibility"></div>
+    <button class="bigbtn" id="secret-draw" onclick="drawSecretUI()">Sortear e gerar links secretos</button>
+    <p class="hint" style="text-align:center">Quem organiza tecnicamente poderia ver os pares, mas o app não os exibe em nenhuma tela.</p>
+  </section>
+
+  <!-- ENVIAR LINKS -->
+  <section class="screen" id="scr-secret-send">
+    <div class="topbar"><button class="back" onclick="go('secret')">‹</button><h1><svg style="color:#f9a8d4"><use href="#i-gift"/></svg>Enviar links</h1></div>
+    <div id="secret-send-warn"></div>
+    <div class="card">
+      <p style="margin:0 0 4px;font-size:16.5px;line-height:1.55" id="secret-send-intro"></p>
+      <p class="hint">Envie um por um, conferindo o nome. Cada link só mostra o amigo secreto daquela pessoa.</p>
+      <div id="secret-send-list"></div>
+    </div>
+    <button class="bigbtn" onclick="startPassPhone()">Passar o celular para revelar</button>
+    <button class="ghostbtn" onclick="go('secret')">Refazer o sorteio</button>
+    <p class="hint" style="text-align:center">O status “Compartilhado” fica só neste aparelho. Sem servidor, não dá para saber se a pessoa já abriu o link.</p>
+  </section>
+
+  <!-- PASSAR O CELULAR -->
+  <section class="screen" id="scr-pass">
+    <div class="topbar"><button class="back" onclick="go('secret-send')">‹</button><h1><svg style="color:#f9a8d4"><use href="#i-gift"/></svg>Passar o celular</h1></div>
+    <div id="pass-body"></div>
+  </section>
+
+  <!-- REVELAÇÃO (link secreto) -->
+  <section class="screen" id="scr-reveal">
+    <div id="reveal-body"></div>
+  </section>
+
+  <!-- BINGO -->
+  <section class="screen" id="scr-bingo">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#fdba74"><use href="#i-bingo"/></svg>Bingo</h1></div>
+    <div class="bingo-ball"><span class="letter" id="bingo-letter">•</span><span class="num" id="bingo-num">?</span></div>
+    <p class="hint" style="text-align:center" id="bingo-last">Toque em sortear para tirar a primeira pedra.</p>
+    <button class="bigbtn" id="bingo-draw" onclick="drawBingoUI()">Sortear pedra</button>
+    <button class="ghostbtn" onclick="resetBingo()">Reiniciar bingo</button>
+    <div class="card"><div class="bingo-grid" id="bingo-grid"></div>
+    <p class="hint" id="bingo-count">0 de 75 pedras sorteadas.</p></div>
+  </section>
+
+  <!-- DADOS -->
+  <section class="screen" id="scr-dice">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#c4b5fd"><use href="#i-dice"/></svg>Dados</h1></div>
+    <div class="card">
+      <label class="lbl" for="dice-count">Quantos dados?</label>
+      <input type="number" id="dice-count" value="2" min="1" max="4" inputmode="numeric">
+      <div class="dice-row" id="dice-row"></div>
+    </div>
+    <div class="result" id="dice-result"><div class="cap">Soma</div><div class="val" id="dice-val"></div></div>
+    <button class="bigbtn" onclick="rollDiceUI()">Rolar dados</button>
+    <button class="ghostbtn" id="dice-share" onclick="shareLast()" style="display:none">Compartilhar resultado</button>
+  </section>
+
+  <!-- CARA OU COROA -->
+  <section class="screen" id="scr-coin">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#fde047"><use href="#i-coin"/></svg>Cara ou Coroa</h1></div>
+    <div class="seg">
+      <button id="seg-coin" class="on" onclick="setCoinMode('coin')">Cara ou Coroa</button>
+      <button id="seg-yesno" onclick="setCoinMode('yesno')">Sim ou Não</button>
+    </div>
+    <div class="coin" id="coin-face">?</div>
+    <button class="bigbtn" id="coin-btn" onclick="flipCoinUI()">Jogar a moeda</button>
+    <button class="ghostbtn" id="coin-share" onclick="shareLast()" style="display:none">Compartilhar resultado</button>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section class="screen" id="scr-history">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#c4b5fd"><use href="#i-clock"/></svg>Histórico</h1></div>
+    <div class="card" id="history-list"></div>
+    <button class="ghostbtn" onclick="clearHistory()">Limpar histórico</button>
+    <p class="hint">O histórico fica salvo só neste aparelho. Os pares do amigo secreto nunca entram no histórico.</p>
+  </section>
+
+  <!-- PRO -->
+  <section class="screen" id="scr-pro">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#fde047"><use href="#i-star"/></svg>Sorteia Aí Pro</h1></div>
+    <div class="card">
+      <p style="font-size:19px;line-height:1.55;margin-top:0">Em breve, uma versão Pro para quem sorteia toda semana:</p>
+      <div class="pro-feat"><span>🚫</span><span><b>Sem anúncios</b> em todo o app</span></div>
+      <div class="pro-feat"><span>🎨</span><span><b>Temas e cores</b> para a roleta e as telas</span></div>
+      <div class="pro-feat"><span>♾️</span><span><b>Histórico ilimitado</b> e listas salvas sem limite</span></div>
+      <div class="pro-feat"><span>🏆</span><span><b>Comprovante bonito</b> do resultado para compartilhar</span></div>
+    </div>
+    <button class="bigbtn" onclick="toast('O Pro chega em breve. Obrigado pelo interesse! ⭐')">Quero ser avisado</button>
+    <p class="hint">Nesta versão de teste não há pagamento nem assinatura. Ferramenta de sorteio recreativo: sem apostas, sem prêmios e sem dinheiro dentro do app.</p>
+  </section>
+
+</div>
+<div class="adslot" id="adslot">Espaço do anúncio (teste)</div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<script>
+/*LOGIC-START*/
+// Lógica pura de sorteio. Aleatoriedade criptográfica, sem Math.random no resultado.
+function randInt(min, max) {
+  if (!Number.isInteger(min) || !Number.isInteger(max) || max < min) throw new Error('Intervalo inválido');
+  var range = max - min + 1;
+  if (range === 1) return min;
+  var limit = Math.floor(4294967296 / range) * range;
+  var buf = new Uint32Array(1);
+  do { globalThis.crypto.getRandomValues(buf); } while (buf[0] >= limit);
+  return min + (buf[0] % range);
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = randInt(0, i);
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function drawFromList(list, qty, noRepeat) {
+  if (!list.length) throw new Error('Lista vazia');
+  if (qty < 1) throw new Error('Quantidade inválida');
+  if (noRepeat) {
+    if (qty > list.length) throw new Error('Quantidade maior que a lista');
+    return shuffle(list).slice(0, qty);
+  }
+  var out = [];
+  for (var i = 0; i < qty; i++) out.push(list[randInt(0, list.length - 1)]);
+  return out;
+}
+function drawNumbers(min, max, qty, noRepeat) {
+  if (max < min) throw new Error('Máximo menor que o mínimo');
+  var size = max - min + 1;
+  if (noRepeat) {
+    if (qty > size) throw new Error('Quantidade maior que o intervalo');
+    var pool = [];
+    for (var n = min; n <= max; n++) pool.push(n);
+    return shuffle(pool).slice(0, qty);
+  }
+  var out = [];
+  for (var i = 0; i < qty; i++) out.push(randInt(min, max));
+  return out;
+}
+
+/* ---------- TIMES ---------- */
+// Planeja tamanhos. mode: 'teams' (value = nº de times) ou 'perTeam' (value = jogadores por time).
+// remainder: 'distribute' | 'reserves' | 'incomplete'
+function planTeams(playerCount, mode, value, remainder) {
+  var n = playerCount;
+  if (!Number.isInteger(n) || n < 2) throw new Error('Poucos jogadores');
+  if (!Number.isInteger(value) || value < 1) throw new Error('Valor inválido');
+  remainder = remainder || 'distribute';
+  var teamCount, sizes = [], reserves = 0, i;
+  if (mode === 'teams') {
+    teamCount = value;
+    if (teamCount < 2) throw new Error('Mínimo de 2 times');
+    if (teamCount > n) throw new Error('Times demais para os jogadores');
+    if (remainder === 'reserves') {
+      var base = Math.floor(n / teamCount);
+      if (base < 1) throw new Error('Times demais para os jogadores');
+      for (i = 0; i < teamCount; i++) sizes.push(base);
+      reserves = n - base * teamCount;
+    } else if (remainder === 'incomplete') {
+      var full = Math.ceil(n / teamCount);
+      var left = n;
+      for (i = 0; i < teamCount; i++) {
+        var take = Math.min(full, left - (teamCount - i - 1));
+        sizes.push(take); left -= take;
+      }
+    } else {
+      var b = Math.floor(n / teamCount), extra = n % teamCount;
+      for (i = 0; i < teamCount; i++) sizes.push(b + (i < extra ? 1 : 0));
+    }
+  } else if (mode === 'perTeam') {
+    var per = value;
+    if (per < 1) throw new Error('Valor inválido');
+    if (remainder === 'reserves') {
+      teamCount = Math.floor(n / per);
+      if (teamCount < 2) throw new Error('Jogadores por time demais: sobra menos de 2 times');
+      for (i = 0; i < teamCount; i++) sizes.push(per);
+      reserves = n - teamCount * per;
+    } else {
+      teamCount = Math.ceil(n / per);
+      if (teamCount < 2) throw new Error('Jogadores por time demais: forma um time só');
+      if (remainder === 'incomplete') {
+        var left2 = n;
+        for (i = 0; i < teamCount; i++) {
+          var take2 = Math.min(per, left2);
+          sizes.push(take2); left2 -= take2;
+        }
+      } else {
+        var b2 = Math.floor(n / teamCount), extra2 = n % teamCount;
+        for (i = 0; i < teamCount; i++) sizes.push(b2 + (i < extra2 ? 1 : 0));
+      }
+    }
+  } else {
+    throw new Error('Modo inválido');
+  }
+  return { teamCount: teamCount, sizes: sizes, reserves: reserves,
+           exact: (n % teamCount === 0) && reserves === 0 };
+}
+// players: [{name, seed}] ou strings. opts: {mode, value, remainder, captains}
+function makeTeams(players, opts) {
+  opts = opts || {};
+  var norm = players.map(function (p) {
+    return (typeof p === 'string') ? { name: p, seed: false } : { name: p.name, seed: !!p.seed };
+  });
+  var plan = planTeams(norm.length, opts.mode || 'teams', opts.value || 2, opts.remainder);
+  var seeds = shuffle(norm.filter(function (p) { return p.seed; }));
+  var others = shuffle(norm.filter(function (p) { return !p.seed; }));
+  // Reservas nunca são cabeças de chave: se faltar gente comum, o excedente entra nos times.
+  var reserveCount = Math.min(plan.reserves, others.length);
+  var reserves = others.slice(0, reserveCount);
+  var rest = others.slice(reserveCount);
+  var sizes = plan.sizes.slice();
+  var overflow = plan.reserves - reserveCount;
+  var order = shuffle(sizes.map(function (_, i) { return i; }));
+  for (var k = 0; k < overflow; k++) {
+    var smallest = order.slice().sort(function (a, b) { return sizes[a] - sizes[b]; })[0];
+    sizes[smallest]++;
+  }
+  var teams = sizes.map(function () { return []; });
+  function seedCount(t) { return teams[t].filter(function (m) { return m.seed; }).length; }
+  // Cabeças primeiro, em rodadas: nunca dois no mesmo time enquanto houver time sem nenhum.
+  seeds.forEach(function (p) {
+    var candidates = order.filter(function (t) { return teams[t].length < sizes[t]; });
+    candidates.sort(function (a, b) {
+      return (seedCount(a) - seedCount(b)) || (teams[a].length - teams[b].length);
+    });
+    teams[candidates[0]].push({ name: p.name, seed: true, captain: false });
+  });
+  // Restante sempre no time com menos jogadores (respeitando a capacidade).
+  rest.forEach(function (p) {
+    var candidates = order.filter(function (t) { return teams[t].length < sizes[t]; });
+    candidates.sort(function (a, b) { return teams[a].length - teams[b].length; });
+    teams[candidates[0]].push({ name: p.name, seed: false, captain: false });
+  });
+  if (opts.captains) {
+    teams.forEach(function (team) {
+      if (!team.length) return;
+      var pool = team.filter(function (m) { return m.seed; });
+      if (!pool.length) pool = team;
+      pool[randInt(0, pool.length - 1)].captain = true;
+    });
+  }
+  return { teams: teams, reserves: reserves.map(function (p) {
+             return { name: p.name, seed: false, captain: false }; }),
+           plan: { teamCount: plan.teamCount, sizes: sizes, reserves: reserveCount } };
+}
+
+/* ---------- AMIGO SECRETO ---------- */
+// groups: [[nomes...], ...] quem está no mesmo grupo não se tira.
+// rules: [{a, b, both}] a não pode tirar b (e b não pode tirar a, se both).
+function secretAllowed(people, groups, rules) {
+  var idx = {};
+  people.forEach(function (name, i) { idx[name] = i; });
+  var forbidden = people.map(function (_, i) { var s = {}; s[i] = true; return s; });
+  (groups || []).forEach(function (group) {
+    var members = group.filter(function (name) { return name in idx; })
+                       .map(function (name) { return idx[name]; });
+    members.forEach(function (a) {
+      members.forEach(function (b) { if (a !== b) forbidden[a][b] = true; });
+    });
+  });
+  (rules || []).forEach(function (rule) {
+    if (!(rule.a in idx) || !(rule.b in idx)) return;
+    forbidden[idx[rule.a]][idx[rule.b]] = true;
+    if (rule.both) forbidden[idx[rule.b]][idx[rule.a]] = true;
+  });
+  return people.map(function (_, i) {
+    var out = [];
+    for (var j = 0; j < people.length; j++) if (!forbidden[i][j]) out.push(j);
+    return out;
+  });
+}
+// Emparelhamento bipartido (Kuhn): encontra solução sempre que ela existe.
+function kuhnMatching(allowed, giverOrder, adjacency) {
+  var matchToGiver = new Array(allowed.length).fill(-1);
+  function tryAssign(giver, seen) {
+    for (var k = 0; k < adjacency[giver].length; k++) {
+      var receiver = adjacency[giver][k];
+      if (seen[receiver]) continue;
+      seen[receiver] = true;
+      if (matchToGiver[receiver] === -1 || tryAssign(matchToGiver[receiver], seen)) {
+        matchToGiver[receiver] = giver;
+        return true;
+      }
+    }
+    return false;
+  }
+  for (var i = 0; i < giverOrder.length; i++) {
+    if (!tryAssign(giverOrder[i], new Array(allowed.length).fill(false))) return null;
+  }
+  var assignment = new Array(allowed.length);
+  matchToGiver.forEach(function (giver, receiver) { assignment[giver] = receiver; });
+  return assignment;
+}
+function hasDirectSwap(assignment) {
+  for (var i = 0; i < assignment.length; i++) {
+    var j = assignment[i];
+    if (j > i && assignment[j] === i) return true;
+  }
+  return false;
+}
+function secretFeasibility(people, groups, rules) {
+  if (people.length < 3) return { ok: false, reason: 'few', allowed: [], onlyOne: [] };
+  var allowed = secretAllowed(people, groups, rules);
+  var onlyOne = people.filter(function (_, i) { return allowed[i].length === 1; });
+  var zero = people.filter(function (_, i) { return allowed[i].length === 0; });
+  if (zero.length) return { ok: false, reason: 'zero', zero: zero, allowed: allowed, onlyOne: onlyOne };
+  var order = people.map(function (_, i) { return i; });
+  var found = kuhnMatching(allowed, order, allowed);
+  return { ok: !!found, reason: found ? 'ok' : 'impossible', allowed: allowed, onlyOne: onlyOne };
+}
+// Híbrido: tentativas uniformes primeiro; Kuhn com ordens aleatórias como garantia.
+function secretSantaDraw(people, groups, rules, avoidDirectSwap) {
+  if (people.length < 3) throw new Error('Mínimo de 3 participantes');
+  var seenNames = {};
+  people.forEach(function (name) {
+    if (seenNames[name]) throw new Error('Nome repetido: ' + name);
+    seenNames[name] = true;
+  });
+  var allowed = secretAllowed(people, groups, rules);
+  var allowedSet = allowed.map(function (list) {
+    var s = {}; list.forEach(function (j) { s[j] = true; }); return s;
+  });
+  function valid(assignment) {
+    for (var i = 0; i < assignment.length; i++) if (!allowedSet[i][assignment[i]]) return false;
+    return true;
+  }
+  var best = null;
+  var i, attempt, shuffled, assignment;
+  for (attempt = 0; attempt < 400; attempt++) {
+    shuffled = shuffle(people.map(function (_, k) { return k; }));
+    if (!valid(shuffled)) continue;
+    if (!avoidDirectSwap || !hasDirectSwap(shuffled)) { best = shuffled; break; }
+    if (!best) best = shuffled;
+  }
+  if (!best || (avoidDirectSwap && hasDirectSwap(best))) {
+    for (attempt = 0; attempt < 80; attempt++) {
+      var adjacency = allowed.map(function (list) { return shuffle(list); });
+      var giverOrder = shuffle(people.map(function (_, k) { return k; }));
+      assignment = kuhnMatching(allowed, giverOrder, adjacency);
+      if (!assignment) break; // impossível de verdade
+      if (!best) best = assignment;
+      if (!avoidDirectSwap || !hasDirectSwap(assignment)) { best = assignment; break; }
+    }
+  }
+  if (!best) return { ok: false, pairs: null, directSwap: false };
+  return {
+    ok: true,
+    directSwap: hasDirectSwap(best),
+    pairs: people.map(function (giver, k) { return { giver: giver, receiver: people[best[k]] }; })
+  };
+}
+// Compatibilidade com a v0.1 (testes antigos).
+function secretSanta(list) {
+  var result = secretSantaDraw(list, [], [], false);
+  if (!result.ok) throw new Error('Sorteio impossível');
+  return result.pairs;
+}
+
+/* ---------- LINK SECRETO ---------- */
+function fnv1a(str) {
+  var hash = 0x811c9dc5;
+  for (var i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+}
+function bytesToB64Url(bytes) {
+  var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  var out = '';
+  for (var i = 0; i < bytes.length; i += 3) {
+    var a = bytes[i], b = i + 1 < bytes.length ? bytes[i + 1] : 0, c = i + 2 < bytes.length ? bytes[i + 2] : 0;
+    out += alphabet[a >> 2];
+    out += alphabet[((a & 3) << 4) | (b >> 4)];
+    if (i + 1 < bytes.length) out += alphabet[((b & 15) << 2) | (c >> 6)];
+    if (i + 2 < bytes.length) out += alphabet[c & 63];
+  }
+  return out;
+}
+function b64UrlToBytes(text) {
+  var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  var clean = text.replace(/=+$/, '');
+  var bytes = [], buffer = 0, bits = 0;
+  for (var i = 0; i < clean.length; i++) {
+    var value = alphabet.indexOf(clean[i]);
+    if (value < 0) throw new Error('Link inválido');
+    buffer = (buffer << 6) | value; bits += 6;
+    if (bits >= 8) { bits -= 8; bytes.push((buffer >> bits) & 0xff); }
+  }
+  return new Uint8Array(bytes);
+}
+function secretCheckCode(event, participant, secret, salt) {
+  return fnv1a('sorteia-ai-v1|' + event + '|' + participant + '|' + secret + '|' + salt).slice(0, 6);
+}
+// payload: {event, participant (quem recebe o link), secret (quem foi tirado), salt}
+function encodeSecretLink(payload) {
+  var data = {
+    v: 1,
+    e: payload.event || '',
+    p: payload.participant,
+    s: payload.secret,
+    salt: payload.salt || '',
+    c: secretCheckCode(payload.event || '', payload.participant, payload.secret, payload.salt || '')
+  };
+  var bytes = new TextEncoder().encode(JSON.stringify(data));
+  return 'v1.' + bytesToB64Url(bytes);
+}
+function decodeSecretLink(text) {
+  if (!text || text.indexOf('v1.') !== 0) throw new Error('Link inválido');
+  var json = new TextDecoder().decode(b64UrlToBytes(text.slice(3)));
+  var data = JSON.parse(json);
+  if (!data || data.v !== 1 || !data.p || !data.s) throw new Error('Link inválido');
+  var expected = secretCheckCode(data.e || '', data.p, data.s, data.salt || '');
+  if (data.c !== expected) throw new Error('Link adulterado');
+  return { event: data.e || '', participant: data.p, secret: data.s, salt: data.salt || '' };
+}
+
+// Página pública de revelação (GitHub Pages). Links gerados no app/arquivo
+// local apontam para cá; quem recebe não precisa instalar nada.
+var REVEAL_BASE_URL = 'https://cedson7.github.io/sorteia-ai/';
+function secretLinkBase(protocol, origin, pathname) {
+  if (protocol !== 'http:' && protocol !== 'https:') return REVEAL_BASE_URL;
+  var path = pathname || '/';
+  path = path.replace(/index\.html$/, '');
+  if (path.slice(-1) !== '/' && !/\.html$/.test(path)) path += '/';
+  return origin + path;
+}
+function bingoLetter(n) {
+  if (n <= 15) return 'B'; if (n <= 30) return 'I'; if (n <= 45) return 'N';
+  if (n <= 60) return 'G'; return 'O';
+}
+function rollDice(count) {
+  var out = [];
+  for (var i = 0; i < count; i++) out.push(randInt(1, 6));
+  return out;
+}
+var SorteiaLogic = { randInt: randInt, shuffle: shuffle, drawFromList: drawFromList,
+  drawNumbers: drawNumbers, planTeams: planTeams, makeTeams: makeTeams,
+  secretAllowed: secretAllowed, secretFeasibility: secretFeasibility,
+  secretSantaDraw: secretSantaDraw, secretSanta: secretSanta, hasDirectSwap: hasDirectSwap,
+  encodeSecretLink: encodeSecretLink, decodeSecretLink: decodeSecretLink,
+  secretLinkBase: secretLinkBase, REVEAL_BASE_URL: REVEAL_BASE_URL,
+  bingoLetter: bingoLetter, rollDice: rollDice };
+if (typeof window !== 'undefined') window.SorteiaLogic = SorteiaLogic;
+/*LOGIC-END*/
+
+var $ = function (id) { return document.getElementById(id); };
+var lastShareText = '';
+var currentScreen = 'home';
+var SAMPLE = 'Ana\nBruno\nCarla\nDiego\nElisa\nFelipe';
+var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function go(name) {
+  document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('active'); });
+  $('scr-' + name).classList.add('active');
+  currentScreen = name;
+  window.scrollTo(0, 0);
+  // Anúncio (placeholder) só na home; nunca na revelação nem nos fluxos.
+  $('adslot').style.display = (name === 'home') ? 'flex' : 'none';
+  if (name === 'history') renderHistory();
+  if (name === 'wheel') drawWheel();
+  if (name === 'teams') refreshTeams();
+  if (name === 'secret') refreshSecret();
+}
+window.__handleBack = function () {
+  if (currentScreen === 'secret-send' || currentScreen === 'pass') { go('secret'); return true; }
+  if (currentScreen !== 'home') { go('home'); return true; }
+  return false;
+};
+var toastTimer = null;
+function toast(msg) {
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+function showErr(id, msg) {
+  var e = $(id);
+  if (msg) { e.textContent = '⚠️ ' + msg; e.classList.add('show'); }
+  else e.classList.remove('show');
+}
+function parseList(text) {
+  return String(text || '').split(/[\n,;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+}
+function addHistory(mode, result) {
+  try {
+    var h = JSON.parse(localStorage.getItem('sorteia_history') || '[]');
+    h.unshift({ mode: mode, result: result, at: new Date().toISOString() });
+    localStorage.setItem('sorteia_history', JSON.stringify(h.slice(0, 50)));
+  } catch (e) {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function shareText(text, onDone) {
+  if (window.AndroidShare && AndroidShare.share) { AndroidShare.share(text); if (onDone) onDone(); return; }
+  if (navigator.share) {
+    navigator.share({ text: text }).then(function () { if (onDone) onDone(); }).catch(function () {});
+    return;
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function () {
+      toast('Copiado! 📋'); if (onDone) onDone();
+    });
+  } else toast('Não foi possível compartilhar aqui.');
+}
+function shareLast() { if (lastShareText) shareText(lastShareText); }
+function finishDraw(mode, resultText, shareBody) {
+  lastShareText = '🎡 Sorteia Aí — ' + mode + '\n' + shareBody;
+  addHistory(mode, resultText);
+}
+function vibrate(pattern) {
+  if (!reducedMotion && navigator.vibrate) { try { navigator.vibrate(pattern || 35); } catch (e) {} }
+}
+/* Confete leve em canvas, ~1,5s */
+function celebrate(count) {
+  vibrate([25, 40, 25]);
+  if (reducedMotion) return;
+  var canvas = $('confetti');
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  canvas.style.display = 'block';
+  var colors = ['#c084fc', '#f472b6', '#fb923c', '#facc15', '#4ade80', '#38bdf8'];
+  var parts = [];
+  var total = count || 90;
+  for (var i = 0; i < total; i++) {
+    parts.push({
+      x: canvas.width / 2 + (Math.random() - 0.5) * canvas.width * 0.7,
+      y: canvas.height * 0.32,
+      vx: (Math.random() - 0.5) * 9,
+      vy: -(4 + Math.random() * 7),
+      size: 5 + Math.random() * 7,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.3,
+      color: colors[i % colors.length]
+    });
+  }
+  var t0 = null;
+  function frame(ts) {
+    if (!t0) t0 = ts;
+    var elapsed = ts - t0;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.99; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0, 1 - elapsed / 1500);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62);
+      ctx.restore();
+    });
+    if (elapsed < 1500) requestAnimationFrame(frame);
+    else { canvas.style.display = 'none'; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+  requestAnimationFrame(frame);
+}
+/* Embaralhar desacelerando antes de revelar */
+function suspenseShuffle(box, pickText, done) {
+  if (reducedMotion) { done(); return; }
+  box.classList.add('show');
+  var delay = 55, steps = 0;
+  function tick() {
+    box.textContent = '🎲 ' + pickText();
+    steps++;
+    delay = Math.min(230, delay * 1.22);
+    if (steps < 13) setTimeout(tick, delay);
+    else setTimeout(function () { box.classList.remove('show'); done(); }, 160);
+  }
+  tick();
+}
+
+/* NOMES */
+function saveList() {
+  var list = parseList($('names-list').value);
+  if (!list.length) { showErr('names-err', 'Escreva pelo menos um nome antes de salvar.'); return; }
+  localStorage.setItem('sorteia_saved_list', $('names-list').value);
+  $('names-usaved').style.display = 'block';
+  toast('Lista salva neste aparelho 💾');
+}
+function useSaved() {
+  var saved = localStorage.getItem('sorteia_saved_list');
+  if (saved) { $('names-list').value = saved; toast('Lista salva carregada 📋'); }
+}
+function drawNamesUI() {
+  showErr('names-err', '');
+  var list = parseList($('names-list').value);
+  var qty = parseInt($('names-qty').value, 10) || 0;
+  if (list.length < 2) { showErr('names-err', 'Coloque pelo menos 2 nomes na lista.'); return; }
+  var winners;
+  try { winners = drawFromList(list, qty, $('names-norepeat').checked); }
+  catch (e) { showErr('names-err', e.message + '. Ajuste a quantidade.'); return; }
+  $('names-result').classList.remove('show');
+  $('names-share').style.display = 'none';
+  $('names-draw').disabled = true;
+  suspenseShuffle($('names-shuffle'), function () { return list[randInt(0, list.length - 1)]; }, function () {
+    $('names-draw').disabled = false;
+    document.querySelector('#names-result .cap').textContent =
+      winners.length > 1 ? 'Temos ganhadores' : 'Temos um vencedor';
+    $('names-val').textContent = winners.join('\n');
+    $('names-val').style.whiteSpace = 'pre-line';
+    $('names-result').classList.add('show');
+    $('names-share').style.display = 'block';
+    celebrate();
+    finishDraw('Nomes', winners.join(', '), 'Ganhador(es): ' + winners.join(', '));
+  });
+}
+
+/* NÚMEROS */
+function drawNumbersUI() {
+  showErr('numbers-err', '');
+  var min = parseInt($('num-min').value, 10);
+  var max = parseInt($('num-max').value, 10);
+  var qty = parseInt($('num-qty').value, 10) || 0;
+  if (isNaN(min) || isNaN(max)) { showErr('numbers-err', 'Preencha mínimo e máximo.'); return; }
+  if (max - min > 100000) { showErr('numbers-err', 'Intervalo grande demais. Use até 100 mil números.'); return; }
+  var nums;
+  try { nums = drawNumbers(min, max, qty, $('num-norepeat').checked); }
+  catch (e) { showErr('numbers-err', e.message + '.'); return; }
+  $('numbers-result').classList.remove('show');
+  $('numbers-share').style.display = 'none';
+  $('numbers-draw').disabled = true;
+  suspenseShuffle($('numbers-shuffle'), function () { return randInt(min, max); }, function () {
+    $('numbers-draw').disabled = false;
+    $('numbers-val').textContent = nums.join('  •  ');
+    $('numbers-result').classList.add('show');
+    $('numbers-share').style.display = 'block';
+    celebrate();
+    finishDraw('Números', nums.join(', '),
+      'Número(s) sorteado(s) de ' + min + ' a ' + max + ': ' + nums.join(', '));
+  });
+}
+
+/* ROLETA */
+var WHEEL_COLORS = ['#7c3aed', '#db2777', '#f97316', '#0891b2', '#16a34a', '#ca8a04',
+  '#9333ea', '#e11d48', '#ea580c', '#0d9488', '#65a30d', '#b45309'];
+var wheelAngle = 0, wheelWinner = null, wheelSpinning = false;
+function wheelNames() { return parseList($('wheel-list').value).slice(0, 24); }
+function drawWheel() {
+  var canvas = $('wheel-canvas'); if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var names = wheelNames();
+  var cx = 340, cy = 340, r = 330;
+  ctx.clearRect(0, 0, 680, 680);
+  if (names.length < 2) {
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '700 34px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('Coloque 2 ou mais nomes', cx, cy);
+    return;
+  }
+  var seg = (Math.PI * 2) / names.length;
+  var longest = Math.max.apply(null, names.map(function (n) { return n.length; }));
+  var fontSize = names.length > 16 ? 22 : names.length > 12 ? 26 : names.length > 8 ? 30 : 34;
+  if (longest > 12) fontSize = Math.min(fontSize, 26);
+  if (longest > 18) fontSize = Math.min(fontSize, 21);
+  names.forEach(function (name, i) {
+    var start = wheelAngle + i * seg - Math.PI / 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, start + seg); ctx.closePath();
+    ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 3; ctx.stroke();
+    var mid = start + seg / 2;
+    var normalized = ((mid % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    var flip = normalized > Math.PI / 2 && normalized < Math.PI * 1.5;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(mid);
+    if (flip) { ctx.rotate(Math.PI); ctx.textAlign = 'left'; }
+    else ctx.textAlign = 'right';
+    ctx.fillStyle = '#fff';
+    ctx.font = '800 ' + fontSize + 'px system-ui';
+    var label = name.length > 16 ? name.slice(0, 15) + '…' : name;
+    ctx.fillText(label, flip ? -(r - 22) : (r - 22), fontSize * 0.36);
+    ctx.restore();
+  });
+  ctx.beginPath(); ctx.arc(cx, cy, 58, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.fillStyle = '#7c3aed'; ctx.font = '900 30px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('AÍ!', cx, cy + 11);
+}
+function spinWheel() {
+  if (wheelSpinning) return;
+  showErr('wheel-err', '');
+  var names = wheelNames();
+  if (names.length < 2) { showErr('wheel-err', 'Coloque pelo menos 2 nomes na roleta.'); return; }
+  var winnerIdx = randInt(0, names.length - 1);
+  wheelWinner = names[winnerIdx];
+  var seg = (Math.PI * 2) / names.length;
+  var target = -(winnerIdx * seg + seg / 2);
+  var turns = Math.PI * 2 * (6 + randInt(0, 2));
+  var startAngle = wheelAngle;
+  var endAngle = startAngle + turns + ((target - startAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+  var duration = reducedMotion ? 60 : 5200, t0 = null;
+  wheelSpinning = true;
+  $('wheel-spin').disabled = true;
+  $('wheel-result').classList.remove('show');
+  $('wheel-remove').style.display = 'none';
+  $('wheel-share').style.display = 'none';
+  function frame(ts) {
+    if (!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0) / duration);
+    var ease = 1 - Math.pow(1 - p, 4);
+    wheelAngle = startAngle + (endAngle - startAngle) * ease;
+    drawWheel();
+    if (p < 1) requestAnimationFrame(frame);
+    else setTimeout(function () {
+      wheelSpinning = false;
+      $('wheel-spin').disabled = false;
+      $('wheel-val').textContent = wheelWinner;
+      $('wheel-result').classList.add('show');
+      $('wheel-remove').style.display = names.length > 2 ? 'block' : 'none';
+      $('wheel-share').style.display = 'block';
+      celebrate();
+      finishDraw('Roleta', wheelWinner, 'A roleta parou em: ' + wheelWinner);
+    }, reducedMotion ? 0 : 420);
+  }
+  requestAnimationFrame(frame);
+}
+function removeWheelWinner() {
+  if (!wheelWinner) return;
+  var names = wheelNames();
+  var idx = names.indexOf(wheelWinner);
+  if (idx >= 0) names.splice(idx, 1);
+  $('wheel-list').value = names.join('\n');
+  wheelWinner = null;
+  $('wheel-result').classList.remove('show');
+  drawWheel();
+  spinWheel();
+}
+
+/* TIMES */
+var TEAM_COLORS = [
+  { name: 'Azul', hex: '#2563eb', emoji: '🔵' },
+  { name: 'Verde', hex: '#16a34a', emoji: '🟢' },
+  { name: 'Roxo', hex: '#9333ea', emoji: '🟣' },
+  { name: 'Laranja', hex: '#ea580c', emoji: '🟠' },
+  { name: 'Rosa', hex: '#db2777', emoji: '🩷' },
+  { name: 'Amarelo', hex: '#ca8a04', emoji: '🟡' },
+  { name: 'Vermelho', hex: '#dc2626', emoji: '🔴' },
+  { name: 'Turquesa', hex: '#0d9488', emoji: '🩵' },
+  { name: 'Marrom', hex: '#92400e', emoji: '🟤' },
+  { name: 'Cinza', hex: '#64748b', emoji: '⚪' }
+];
+var teamsPlayers = [];           // [{name, seed}]
+var teamsMode = 'teams';         // 'teams' | 'perTeam'
+var teamsValue = { teams: 2, perTeam: 4 };
+var teamsRemainder = 'distribute';
+var teamsResultData = null;      // {teams, reserves}
+var teamsNames = [];             // nomes editáveis, preservados ao refazer
+
+function syncTeamPlayers() {
+  var names = parseList($('teams-list').value);
+  var seedByName = {};
+  teamsPlayers.forEach(function (p) { if (p.seed) seedByName[p.name] = (seedByName[p.name] || 0) + 1; });
+  teamsPlayers = names.map(function (name) {
+    var seed = false;
+    if (seedByName[name] > 0) { seed = true; seedByName[name]--; }
+    return { name: name, seed: seed };
+  });
+  refreshTeams();
+}
+function renderTeamChips() {
+  var box = $('teams-chips');
+  if (!teamsPlayers.length) {
+    box.innerHTML = '<span class="hint">Nenhum jogador ainda. Cole a lista acima.</span>';
+    return;
+  }
+  box.innerHTML = teamsPlayers.map(function (p, i) {
+    return '<button class="chip' + (p.seed ? ' seed' : '') + '" onclick="toggleSeed(' + i + ')" ' +
+      'aria-label="' + esc(p.name) + (p.seed ? ', cabeça de chave' : '') + '">' +
+      esc(p.name) + '<span class="star">' + (p.seed ? '⭐' : '☆') + '</span></button>';
+  }).join('');
+}
+function toggleSeed(i) {
+  teamsPlayers[i].seed = !teamsPlayers[i].seed;
+  vibrate(18);
+  refreshTeams();
+}
+function setTeamsMode(mode) {
+  teamsMode = mode;
+  $('teams-mode-teams').classList.toggle('on', mode === 'teams');
+  $('teams-mode-per').classList.toggle('on', mode === 'perTeam');
+  refreshTeams();
+}
+function setRemainder(mode) {
+  teamsRemainder = mode;
+  ['distribute', 'reserves', 'incomplete'].forEach(function (m) {
+    $('rem-' + m).classList.toggle('on', m === mode);
+  });
+  refreshTeams();
+}
+function stepTeams(delta) {
+  var max = teamsMode === 'teams' ? 20 : 30;
+  teamsValue[teamsMode] = Math.max(teamsMode === 'teams' ? 2 : 1,
+    Math.min(max, teamsValue[teamsMode] + delta));
+  vibrate(12);
+  refreshTeams();
+}
+function currentPlan() {
+  try {
+    return { plan: planTeams(teamsPlayers.length, teamsMode, teamsValue[teamsMode], teamsRemainder) };
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+function refreshTeams() {
+  if (!$('teams-chips')) return;
+  renderTeamChips();
+  var n = teamsPlayers.length;
+  var seeds = teamsPlayers.filter(function (p) { return p.seed; }).length;
+  $('teams-value').textContent = teamsValue[teamsMode];
+  $('teams-value-label').textContent = teamsMode === 'teams' ? 'times' : 'jogadores por time';
+  var result = currentPlan();
+  var counter = n + (n === 1 ? ' jogador' : ' jogadores');
+  if (seeds) counter += ' · ⭐ ' + seeds + (seeds === 1 ? ' cabeça de chave' : ' cabeças de chave');
+  if (!result.error) counter += ' · ' + result.plan.teamCount + ' times';
+  $('teams-counter').textContent = counter;
+
+  var preview = $('teams-preview');
+  var drawBtn = $('teams-draw');
+  if (n < 4) {
+    preview.innerHTML = 'Coloque pelo menos <b>4 jogadores</b> para formar os times.';
+    drawBtn.disabled = true;
+    $('teams-remainder').style.display = 'none';
+    return;
+  }
+  if (result.error) {
+    preview.innerHTML = '⚠️ ' + esc(result.error) + '. Ajuste o número acima.';
+    drawBtn.disabled = true;
+    $('teams-remainder').style.display = 'none';
+    return;
+  }
+  drawBtn.disabled = false;
+  var plan = result.plan;
+  var sizesText = plan.sizes.join(' + ');
+  var main;
+  if (teamsMode === 'teams') {
+    main = '<b>' + n + ' jogadores</b> em <b>' + plan.teamCount + ' times</b>';
+  } else {
+    main = '<b>' + n + ' jogadores</b>, até <b>' + teamsValue.perTeam + ' por time</b> → <b>' +
+      plan.teamCount + ' times</b>';
+  }
+  var extra = '';
+  if (plan.reserves > 0) {
+    var nonSeeds = n - seeds;
+    var realReserves = Math.min(plan.reserves, nonSeeds);
+    extra = '<br>🪑 ' + realReserves + (realReserves === 1 ? ' reserva' : ' reservas') + ' no banco';
+    if (realReserves < plan.reserves) {
+      extra += '<br>⭐ Cabeça de chave não fica no banco: ' + (plan.reserves - realReserves) +
+        ' entram nos times mesmo assim.';
+    }
+  }
+  if (seeds > 0 && seeds < plan.teamCount) {
+    extra += '<br>⭐ Com ' + seeds + (seeds === 1 ? ' cabeça' : ' cabeças') + ' para ' + plan.teamCount +
+      ' times, ' + (plan.teamCount - seeds) + ' time(s) ficam sem cabeça de chave.';
+  }
+  if (seeds > plan.teamCount) {
+    extra += '<br>⭐ Mais cabeças (' + seeds + ') que times (' + plan.teamCount +
+      '): eles se espalham o mais equilibrado possível.';
+  }
+  preview.innerHTML = main + '<div class="sizes">' + sizesText + '</div>' +
+    '<span style="color:#cfc2f5;font-size:14.5px">jogadores em cada time</span>' + extra;
+
+  var uneven = (teamsMode === 'teams')
+    ? (n % plan.teamCount !== 0)
+    : (n % teamsValue.perTeam !== 0);
+  $('teams-remainder').style.display = uneven ? 'block' : 'none';
+  if (uneven) {
+    var warn = '';
+    if (teamsRemainder === 'distribute') {
+      warn = '⚠️ A divisão não é exata: os times ficam com tamanhos diferentes por no máximo 1 jogador. Todos jogam.';
+    } else if (teamsRemainder === 'reserves') {
+      warn = '⚠️ Times todos do mesmo tamanho e quem sobrar fica de reserva no banco.';
+    } else {
+      warn = '⚠️ Times cheios primeiro e o último fica incompleto, com menos jogadores.';
+    }
+    $('teams-remainder-warn').textContent = warn;
+  }
+}
+function saveTeamList() {
+  if (!teamsPlayers.length) { showErr('teams-err', 'Coloque os jogadores antes de salvar.'); return; }
+  localStorage.setItem('sorteia_teams_saved', JSON.stringify(teamsPlayers));
+  $('teams-usaved').style.display = 'block';
+  toast('Jogadores e estrelas salvos ⭐');
+}
+function useSavedTeamList() {
+  try {
+    var saved = JSON.parse(localStorage.getItem('sorteia_teams_saved') || 'null');
+    if (!saved || !saved.length) return;
+    teamsPlayers = saved;
+    $('teams-list').value = saved.map(function (p) { return p.name; }).join('\n');
+    refreshTeams();
+    toast('Jogadores salvos carregados 📋');
+  } catch (e) {}
+}
+function drawTeamsUI() {
+  showErr('teams-err', '');
+  var result;
+  try {
+    result = makeTeams(teamsPlayers, {
+      mode: teamsMode,
+      value: teamsValue[teamsMode],
+      remainder: teamsRemainder,
+      captains: $('teams-captains').checked
+    });
+  } catch (e) { showErr('teams-err', e.message + '.'); return; }
+  teamsResultData = result;
+  renderTeamsResult();
+  $('teams-share').style.display = 'block';
+  celebrate();
+  var summary = result.teams.map(function (team, i) {
+    return 'Time ' + (i + 1) + ' (' + team.length + ')';
+  }).join(', ');
+  addHistory('Times', teamsPlayers.length + ' jogadores: ' + summary +
+    (result.reserves.length ? ' · ' + result.reserves.length + ' reservas' : ''));
+  $('teams-result').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+}
+function teamDisplayName(i) {
+  return teamsNames[i] || ('Time ' + TEAM_COLORS[i % TEAM_COLORS.length].name);
+}
+function renderTeamsResult() {
+  if (!teamsResultData) return;
+  var html = teamsResultData.teams.map(function (team, i) {
+    var color = TEAM_COLORS[i % TEAM_COLORS.length];
+    var members = team.map(function (m) {
+      var marks = (m.seed ? '⭐' : '') + (m.captain ? ' 👑' : '');
+      return '<li>' + esc(m.name) + (marks ? '<span class="marks">' + marks + '</span>' : '') + '</li>';
+    }).join('');
+    return '<div class="teamcard" style="background:linear-gradient(150deg,' + color.hex + 'cc,' + color.hex + '66)">' +
+      '<div class="thead"><span class="dot" style="background:' + color.hex + '"></span>' +
+      '<input class="tname" value="' + esc(teamDisplayName(i)) + '" maxlength="30" ' +
+      'oninput="teamsNames[' + i + ']=this.value" aria-label="Nome do time">' +
+      '<span class="tcount">' + team.length + (team.length === 1 ? ' jogador' : ' jogadores') + '</span></div>' +
+      '<ul>' + members + '</ul></div>';
+  }).join('');
+  if (teamsResultData.reserves.length) {
+    html += '<div class="teamcard reserve-card"><div class="thead">' +
+      '<span style="font-size:22px">🪑</span><span style="font-size:20px;font-weight:900;flex:1">Reservas</span>' +
+      '<span class="tcount">' + teamsResultData.reserves.length + '</span></div><ul>' +
+      teamsResultData.reserves.map(function (m) { return '<li>' + esc(m.name) + '</li>'; }).join('') +
+      '</ul></div>';
+  }
+  $('teams-result').innerHTML = html;
+}
+function shareTeams() {
+  if (!teamsResultData) return;
+  var showStars = $('teams-showstars').checked;
+  var lines = ['⚽ TIMES SORTEADOS — SORTEIA AÍ', ''];
+  teamsResultData.teams.forEach(function (team, i) {
+    var color = TEAM_COLORS[i % TEAM_COLORS.length];
+    lines.push(color.emoji + ' ' + teamDisplayName(i).toUpperCase() + ' (' + team.length + ')');
+    team.forEach(function (m) {
+      lines.push('• ' + m.name + (showStars && m.seed ? ' ⭐' : '') + (m.captain ? ' 👑' : ''));
+    });
+    lines.push('');
+  });
+  if (teamsResultData.reserves.length) {
+    lines.push('🪑 RESERVAS');
+    teamsResultData.reserves.forEach(function (m) { lines.push('• ' + m.name); });
+    lines.push('');
+  }
+  if (showStars && teamsPlayers.some(function (p) { return p.seed; })) {
+    lines.push('⭐ = cabeça de chave');
+  }
+  lines.push('🎲 Sorteio feito no Sorteia Aí');
+  shareText(lines.join('\n'));
+}
+
+/* AMIGO SECRETO */
+var secretGroups = [];   // [{label, members:[nomes]}]
+var secretRules = [];    // [{a, b, both}]
+var secretPairs = null;  // [{giver, receiver}] nunca exibido ao organizador
+var secretShared = {};   // nome -> true
+var secretEventName = '';
+var GROUP_LABELS = ['Casal', 'Família', 'Mesma casa'];
+
+function secretPeople() { return parseList($('secret-list').value); }
+function addSecretGroup() {
+  secretGroups.push({ label: 'Família', members: [] });
+  refreshSecret();
+}
+function removeSecretGroup(i) { secretGroups.splice(i, 1); refreshSecret(); }
+function setGroupLabel(i, label) { secretGroups[i].label = label; refreshSecret(); }
+function toggleGroupMember(i, name) {
+  var members = secretGroups[i].members;
+  var pos = members.indexOf(name);
+  if (pos >= 0) members.splice(pos, 1); else members.push(name);
+  vibrate(12);
+  refreshSecret();
+}
+function addSecretRule() {
+  var a = $('rule-a').value, b = $('rule-b').value;
+  showErr('secret-err', '');
+  if (!a || !b) { showErr('secret-err', 'Coloque os participantes primeiro.'); return; }
+  if (a === b) { showErr('secret-err', 'Ninguém já pode tirar a si mesmo, essa regra não precisa.'); return; }
+  var both = $('rule-both').checked;
+  var exists = secretRules.some(function (r) {
+    return (r.a === a && r.b === b) || (both && r.both && r.a === b && r.b === a);
+  });
+  if (exists) { showErr('secret-err', 'Essa regra já existe.'); return; }
+  secretRules.push({ a: a, b: b, both: both });
+  refreshSecret();
+}
+function removeSecretRule(i) { secretRules.splice(i, 1); refreshSecret(); }
+
+function refreshSecret() {
+  if (!$('secret-groups')) return;
+  var people = secretPeople();
+  // Limpa membros/regras de quem saiu da lista
+  secretGroups.forEach(function (g) {
+    g.members = g.members.filter(function (name) { return people.indexOf(name) >= 0; });
+  });
+  secretRules = secretRules.filter(function (r) {
+    return people.indexOf(r.a) >= 0 && people.indexOf(r.b) >= 0;
+  });
+  // Grupos
+  $('secret-groups').innerHTML = secretGroups.length ? secretGroups.map(function (g, i) {
+    var labels = GROUP_LABELS.map(function (label) {
+      return '<button class="tagbtn' + (g.label === label ? ' on' : '') +
+        '" onclick="setGroupLabel(' + i + ',\'' + label + '\')">' + label + '</button>';
+    }).join(' ');
+    var chips = people.length ? people.map(function (name) {
+      var sel = g.members.indexOf(name) >= 0;
+      return '<button class="chip' + (sel ? ' sel' : '') + '" style="min-height:44px" ' +
+        'onclick="toggleGroupMember(' + i + ',' + JSON.stringify(name).replace(/"/g, '&quot;') + ')">' +
+        esc(name) + '</button>';
+    }).join('') : '<span class="hint">Coloque os participantes acima primeiro.</span>';
+    return '<div class="groupcard"><div class="ghead"><span class="gtitle">🚫 ' + esc(g.label) +
+      ' — não se tiram</span><button class="delbtn" onclick="removeSecretGroup(' + i +
+      ')" aria-label="Excluir grupo">🗑</button></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">' + labels + '</div>' +
+      '<div class="chips">' + chips + '</div>' +
+      (g.members.length === 1
+        ? '<p class="hint">⚠️ Grupo com uma pessoa só não bloqueia ninguém. Toque em mais alguém.</p>' : '') +
+      '</div>';
+  }).join('') : '<p class="hint" style="margin:0 0 12px">Nenhum grupo ainda. Ex.: mãe e filho no mesmo grupo nunca se tiram.</p>';
+  // Selects de regras
+  var options = people.map(function (name) {
+    return '<option value="' + esc(name) + '">' + esc(name) + '</option>';
+  }).join('');
+  var prevA = $('rule-a').value, prevB = $('rule-b').value;
+  $('rule-a').innerHTML = options;
+  $('rule-b').innerHTML = options;
+  if (people.indexOf(prevA) >= 0) $('rule-a').value = prevA;
+  if (people.indexOf(prevB) >= 0) $('rule-b').value = prevB;
+  else if (people.length > 1) $('rule-b').selectedIndex = 1;
+  // Regras
+  $('secret-rules').innerHTML = secretRules.map(function (r, i) {
+    return '<div class="ruleitem"><span>🚫 <b>' + esc(r.a) + '</b> não tira <b>' + esc(r.b) + '</b>' +
+      (r.both ? ' (e vice-versa)' : '') + '</span>' +
+      '<button class="delbtn" onclick="removeSecretRule(' + i + ')" aria-label="Excluir regra">🗑</button></div>';
+  }).join('');
+  renderSecretFeasibility(people);
+}
+function renderSecretFeasibility(people) {
+  var box = $('secret-feasibility');
+  var drawBtn = $('secret-draw');
+  var duplicates = people.filter(function (name, i) { return people.indexOf(name) !== i; });
+  if (people.length < 3) {
+    box.innerHTML = '<div class="warnbox">Coloque pelo menos <b>3 participantes</b> para sortear.</div>';
+    drawBtn.disabled = true;
+    return;
+  }
+  if (duplicates.length) {
+    box.innerHTML = '<div class="warnbox">⚠️ Nome repetido: <b>' + esc(duplicates[0]) +
+      '</b>. Diferencie com sobrenome ou apelido, senão o link secreto confunde.</div>';
+    drawBtn.disabled = true;
+    return;
+  }
+  var groups = secretGroups.map(function (g) { return g.members; })
+    .filter(function (m) { return m.length >= 2; });
+  var feas = secretFeasibility(people, groups, secretRules);
+  if (!feas.ok) {
+    var detail = feas.reason === 'zero'
+      ? '<b>' + feas.zero.map(esc).join(', ') + '</b> ficou sem ninguém disponível para tirar.'
+      : 'As exclusões se cruzam de um jeito que alguém sempre ficaria sem amigo secreto.';
+    box.innerHTML = '<div class="warnbox">😕 <b>Assim o sorteio fica impossível.</b> ' + detail +
+      ' Tire alguma exclusão e tente de novo. Nada foi alterado nas suas regras.</div>';
+    drawBtn.disabled = true;
+    return;
+  }
+  drawBtn.disabled = false;
+  var notes = [];
+  if (feas.onlyOne.length) {
+    notes.push('🕵️ Mistério fraco: <b>' + feas.onlyOne.map(esc).join(', ') +
+      '</b> só tem 1 pessoa possível para tirar, dá para deduzir. Considere afrouxar as exclusões.');
+  }
+  box.innerHTML = '<div class="okbox">✅ Sorteio possível com ' + people.length +
+    ' participantes. Ninguém tira a si mesmo.' +
+    (notes.length ? '<br>' + notes.join('<br>') : '') + '</div>';
+}
+function randomSalt() {
+  var buf = new Uint8Array(9);
+  crypto.getRandomValues(buf);
+  return bytesToB64Url(buf);
+}
+function secretLinkFor(pair) {
+  var token = encodeSecretLink({
+    event: secretEventName,
+    participant: pair.giver,
+    secret: pair.receiver,
+    salt: randomSalt()
+  });
+  return secretLinkBase(location.protocol, location.origin, location.pathname) +
+    '#amigo=' + token;
+}
+function drawSecretUI() {
+  showErr('secret-err', '');
+  var people = secretPeople();
+  var groups = secretGroups.map(function (g) { return g.members; })
+    .filter(function (m) { return m.length >= 2; });
+  var avoidSwap = $('secret-avoid-swap').checked;
+  var result;
+  try { result = secretSantaDraw(people, groups, secretRules, avoidSwap); }
+  catch (e) { showErr('secret-err', e.message + '.'); return; }
+  if (!result.ok) {
+    showErr('secret-err', 'Não foi possível fechar o sorteio com essas exclusões. Tire alguma regra e tente de novo.');
+    return;
+  }
+  secretPairs = result.pairs;
+  secretShared = {};
+  secretEventName = $('secret-event').value.trim();
+  addHistory('Amigo Secreto',
+    (secretEventName ? secretEventName + ' · ' : '') + people.length + ' participantes · links gerados');
+  if (avoidSwap && result.directSwap) {
+    toast('Sorteio feito! Só não deu para evitar uma troca direta de dupla 🤝');
+  } else {
+    toast('Sorteio feito! Agora envie os links 🎁');
+  }
+  renderSecretSend();
+  go('secret-send');
+}
+function renderSecretSend() {
+  if (!secretPairs) return;
+  $('secret-send-intro').innerHTML = 'Sorteio' +
+    (secretEventName ? ' do <b>' + esc(secretEventName) + '</b>' : '') + ' pronto! 🎉<br>' +
+    'São <b>' + secretPairs.length + ' links secretos</b>, um para cada participante.';
+  var local = location.protocol !== 'http:' && location.protocol !== 'https:';
+  $('secret-send-warn').innerHTML = local
+    ? '<div class="warnbox">🔗 Você está no arquivo/app: os links abrem na página pública do Sorteia Aí, ' +
+      'sem precisar instalar nada. Se a página ainda não estiver no ar, use <b>Passar o celular</b> ' +
+      'para revelar um por um.</div>'
+    : '';
+  $('secret-send-list').innerHTML = secretPairs.map(function (pair, i) {
+    var done = !!secretShared[pair.giver];
+    return '<div class="sendrow"><div class="who"><div class="nm">' + esc(pair.giver) + '</div>' +
+      '<div class="st' + (done ? ' done' : '') + '">' +
+      (done ? '✅ Compartilhado' : '⏳ Aguardando envio') + '</div></div>' +
+      '<button class="sendbtn' + (done ? ' again' : '') + '" onclick="sendSecretLink(' + i + ')">' +
+      (done ? 'Reenviar' : 'Enviar link') + '</button></div>';
+  }).join('');
+}
+function sendSecretLink(i) {
+  var pair = secretPairs[i];
+  var link = secretLinkFor(pair);
+  var message = '🎁 Oi, ' + pair.giver + '!\n' +
+    'O sorteio do nosso Amigo Secreto' + (secretEventName ? ' (' + secretEventName + ')' : '') +
+    ' já foi feito.\n' +
+    'Toque no seu link secreto para descobrir quem você tirou:\n' + link + '\n' +
+    '🤫 Não compartilhe esse link com ninguém, ele é só seu!';
+  shareText(message, function () {
+    secretShared[pair.giver] = true;
+    renderSecretSend();
+  });
+}
+
+/* PASSAR O CELULAR */
+var passIndex = 0, passRevealed = false;
+function startPassPhone() {
+  if (!secretPairs || !secretPairs.length) return;
+  passIndex = 0;
+  renderPass();
+  go('pass');
+}
+function renderPass() {
+  passRevealed = false;
+  var body = $('pass-body');
+  if (passIndex >= secretPairs.length) {
+    body.innerHTML = '<div class="reveal-hero"><div class="gift">🎉</div>' +
+      '<h2>Todo mundo já sabe!</h2><p>Agora é só guardar segredo até o dia da troca.</p></div>' +
+      '<button class="bigbtn" onclick="go(\'secret-send\')">Voltar aos links</button>';
+    celebrate(60);
+    return;
+  }
+  var pair = secretPairs[passIndex];
+  body.innerHTML =
+    '<div class="reveal-hero"><div class="gift">🎁</div>' +
+    '<h2>Entregue o celular para<br>' + esc(pair.giver) + '</h2>' +
+    '<p>' + (passIndex + 1) + ' de ' + secretPairs.length + ' · Só ' + esc(pair.giver) + ' deve olhar agora.</p></div>' +
+    '<div id="pass-stage">' +
+    '<div class="holdwrap"><button class="holdbtn" id="pass-hold"><span class="inner">Segure para revelar 🤫</span></button></div>' +
+    '<button class="linkbtn" onclick="revealPass()">Prefiro só tocar para revelar</button></div>';
+  bindHold($('pass-hold'), revealPass);
+}
+function revealPass() {
+  if (passRevealed) return;
+  passRevealed = true;
+  var pair = secretPairs[passIndex];
+  $('pass-stage').innerHTML =
+    '<div class="result show"><div class="cap">Seu amigo secreto é</div>' +
+    '<div class="val">' + esc(pair.receiver) + '</div></div>' +
+    '<button class="bigbtn" onclick="nextPass()">Ocultar e passar adiante</button>';
+  celebrate(55);
+}
+function nextPass() {
+  passIndex++;
+  renderPass();
+  window.scrollTo(0, 0);
+}
+
+/* REVELAÇÃO PELO LINK */
+var revealData = null, revealTimer = null, revealShown = false;
+function bindHold(btn, onReveal) {
+  if (!btn) return;
+  var raf = null, start = null;
+  var duration = reducedMotion ? 60 : 1200;
+  function step(ts) {
+    if (!start) start = ts;
+    var p = Math.min(1, (ts - start) / duration);
+    btn.style.setProperty('--p', p);
+    if (p < 1) raf = requestAnimationFrame(step);
+    else { cancel(); onReveal(); }
+  }
+  function cancel() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = null; start = null;
+    btn.style.setProperty('--p', 0);
+  }
+  btn.addEventListener('pointerdown', function (e) { e.preventDefault(); raf = requestAnimationFrame(step); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+    btn.addEventListener(ev, cancel);
+  });
+  btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+}
+function showRevealScreen() {
+  go('reveal');
+  var body = $('reveal-body');
+  if (!revealData) {
+    body.innerHTML = '<div class="reveal-hero"><div class="gift">😕</div>' +
+      '<h2>Este link não funcionou</h2>' +
+      '<p>O link pode estar incompleto ou ter sido alterado. Peça para quem organizou enviar de novo.</p></div>' +
+      '<button class="bigbtn" onclick="location.hash=\'\';go(\'home\')">Conhecer o Sorteia Aí</button>';
+    return;
+  }
+  revealShown = false;
+  body.innerHTML =
+    '<div class="reveal-hero"><div class="gift">🎁</div>' +
+    '<h2>Oi, ' + esc(revealData.participant) + '!</h2>' +
+    '<p>' + (revealData.event
+      ? 'Seu amigo secreto do <b>' + esc(revealData.event) + '</b> está esperando.'
+      : 'Seu amigo secreto está esperando.') +
+    '<br>Este é o link da(o) <b>' + esc(revealData.participant) + '</b>. Se você não é essa pessoa, feche sem revelar. 🤫</p></div>' +
+    '<div id="reveal-stage">' +
+    '<div class="holdwrap"><button class="holdbtn" id="reveal-hold"><span class="inner">Segure para revelar</span></button></div>' +
+    '<button class="linkbtn" onclick="revealSecret()">Prefiro só tocar para revelar</button></div>' +
+    '<p class="hint" style="text-align:center">Sorteio feito no Sorteia Aí · sem cadastro, sem prêmios, só diversão.</p>';
+  bindHold($('reveal-hold'), revealSecret);
+}
+function revealSecret() {
+  if (!revealData || revealShown) return;
+  revealShown = true;
+  $('reveal-stage').innerHTML =
+    '<div class="result show"><div class="cap">Seu amigo secreto é</div>' +
+    '<div class="val">' + esc(revealData.secret) + '</div></div>' +
+    '<p class="hint" style="text-align:center">Agora é segredo. Não conte para ninguém! 🤫<br>O nome se esconde sozinho em 15 segundos.</p>' +
+    '<button class="ghostbtn" onclick="showRevealScreen()">Esconder agora</button>';
+  celebrate(55);
+  clearTimeout(revealTimer);
+  revealTimer = setTimeout(function () { if (currentScreen === 'reveal') showRevealScreen(); }, 15000);
+}
+function checkSecretHash() {
+  var hash = location.hash || '';
+  if (hash.indexOf('#amigo=') !== 0) return false;
+  try {
+    revealData = decodeSecretLink(decodeURIComponent(hash.slice('#amigo='.length)));
+  } catch (e) {
+    revealData = null;
+  }
+  showRevealScreen();
+  return true;
+}
+window.addEventListener('hashchange', checkSecretHash);
+
+/* BINGO */
+var bingoDrawn = [];
+function renderBingo() {
+  var grid = $('bingo-grid'); grid.innerHTML = '';
+  for (var n = 1; n <= 75; n++) {
+    var s = document.createElement('span');
+    s.textContent = n;
+    if (bingoDrawn.indexOf(n) >= 0) s.className = 'on';
+    grid.appendChild(s);
+  }
+  $('bingo-count').textContent = bingoDrawn.length + ' de 75 pedras sorteadas.';
+  var last = bingoDrawn.slice(-6).reverse();
+  $('bingo-last').textContent = bingoDrawn.length
+    ? 'Últimas pedras: ' + last.map(function (n) { return bingoLetter(n) + '-' + n; }).join('  •  ')
+    : 'Toque em sortear para tirar a primeira pedra.';
+  $('bingo-draw').disabled = bingoDrawn.length >= 75;
+  $('bingo-draw').textContent = bingoDrawn.length >= 75 ? 'Todas as pedras saíram!' : 'Sortear pedra';
+}
+function drawBingoUI() {
+  if (bingoDrawn.length >= 75) return;
+  var remaining = [];
+  for (var n = 1; n <= 75; n++) if (bingoDrawn.indexOf(n) < 0) remaining.push(n);
+  var picked = remaining[randInt(0, remaining.length - 1)];
+  bingoDrawn.push(picked);
+  $('bingo-letter').textContent = bingoLetter(picked);
+  $('bingo-num').textContent = picked;
+  vibrate(25);
+  renderBingo();
+  if (bingoDrawn.length === 1 || bingoDrawn.length % 10 === 0 || bingoDrawn.length === 75) {
+    addHistory('Bingo', bingoDrawn.length + ' pedras: ' +
+      bingoDrawn.map(function (n) { return bingoLetter(n) + '-' + n; }).join(', '));
+  }
+}
+function resetBingo() {
+  bingoDrawn = [];
+  $('bingo-letter').textContent = '•';
+  $('bingo-num').textContent = '?';
+  renderBingo();
+  toast('Bingo reiniciado 🎱');
+}
+
+/* DADOS */
+var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+function renderDice(values, animate) {
+  var row = $('dice-row'); row.innerHTML = '';
+  values.forEach(function (v) {
+    var d = document.createElement('div');
+    d.className = 'die' + (animate ? ' rolling' : '');
+    for (var i = 0; i < 9; i++) {
+      var cell = document.createElement('i');
+      if (PIPS[v].indexOf(i) >= 0) cell.className = 'pip';
+      d.appendChild(cell);
+    }
+    row.appendChild(d);
+  });
+}
+function rollDiceUI() {
+  var count = Math.max(1, Math.min(4, parseInt($('dice-count').value, 10) || 1));
+  $('dice-count').value = count;
+  var values = rollDice(count);
+  var ticks = 0;
+  var iv = setInterval(function () {
+    renderDice(rollDice(count), true);
+    if (++ticks > 6) {
+      clearInterval(iv);
+      renderDice(values, false);
+      var sum = values.reduce(function (a, b) { return a + b; }, 0);
+      $('dice-val').textContent = values.join(' + ') + ' = ' + sum;
+      $('dice-result').classList.add('show');
+      $('dice-share').style.display = 'block';
+      vibrate(30);
+      finishDraw('Dados', values.join(', ') + ' (soma ' + sum + ')',
+        'Dados: ' + values.join(', ') + ' — soma ' + sum);
+    }
+  }, 90);
+}
+
+/* CARA OU COROA */
+var coinMode = 'coin';
+function setCoinMode(mode) {
+  coinMode = mode;
+  $('seg-coin').classList.toggle('on', mode === 'coin');
+  $('seg-yesno').classList.toggle('on', mode === 'yesno');
+  $('coin-face').textContent = '?';
+  $('coin-btn').textContent = mode === 'coin' ? 'Jogar a moeda' : 'Perguntar ao destino';
+  $('coin-share').style.display = 'none';
+}
+function flipCoinUI() {
+  var options = coinMode === 'coin' ? ['CARA', 'COROA'] : ['SIM', 'NÃO'];
+  var result = options[randInt(0, 1)];
+  var face = $('coin-face');
+  face.classList.remove('flip'); void face.offsetWidth; face.classList.add('flip');
+  $('coin-btn').disabled = true;
+  setTimeout(function () {
+    face.textContent = result;
+    $('coin-btn').disabled = false;
+    $('coin-share').style.display = 'block';
+    vibrate(30);
+    var modeName = coinMode === 'coin' ? 'Cara ou Coroa' : 'Sim ou Não';
+    finishDraw(modeName, result, modeName + ': ' + result);
+  }, reducedMotion ? 30 : 520);
+}
+
+/* HISTÓRICO */
+function renderHistory() {
+  var h = [];
+  try { h = JSON.parse(localStorage.getItem('sorteia_history') || '[]'); } catch (e) {}
+  if (!h.length) {
+    $('history-list').innerHTML = '<p class="hint" style="font-size:16px">Nenhum sorteio ainda. Faça o primeiro!</p>';
+    return;
+  }
+  $('history-list').innerHTML = h.map(function (item) {
+    var when = new Date(item.at).toLocaleString('pt-BR');
+    return '<div class="hist-item"><div class="m">' + esc(item.mode) + '</div>' +
+      '<div class="r">' + esc(item.result) + '</div><div class="w">' + esc(when) + '</div></div>';
+  }).join('');
+}
+function clearHistory() {
+  localStorage.removeItem('sorteia_history');
+  renderHistory();
+  toast('Histórico limpo 🗑️');
+}
+
+/* INICIALIZAÇÃO */
+(function init() {
+  var saved = null, savedTeams = null;
+  try {
+    saved = localStorage.getItem('sorteia_saved_list');
+    savedTeams = localStorage.getItem('sorteia_teams_saved');
+  } catch (e) {}
+  $('names-list').value = saved || SAMPLE;
+  if (saved) $('names-usaved').style.display = 'block';
+  $('wheel-list').value = SAMPLE;
+  $('secret-list').value = SAMPLE;
+  if (savedTeams) {
+    try {
+      teamsPlayers = JSON.parse(savedTeams);
+      $('teams-list').value = teamsPlayers.map(function (p) { return p.name; }).join('\n');
+      $('teams-usaved').style.display = 'block';
+    } catch (e) { $('teams-list').value = SAMPLE + '\nGabriel\nHelena'; }
+  } else {
+    $('teams-list').value = SAMPLE + '\nGabriel\nHelena';
+  }
+  syncTeamPlayers();
+  refreshSecret();
+  renderBingo();
+  renderDice([3, 5], false);
+  drawWheel();
+
+  if (checkSecretHash()) return;
+
+  // Estados de demonstração para capturas (?demo=...)
+  var demo = new URLSearchParams(location.search).get('demo');
+  if (demo === 'names') {
+    go('names');
+    $('names-val').textContent = 'Carla';
+    $('names-result').classList.add('show');
+    $('names-share').style.display = 'block';
+  } else if (demo === 'wheel') {
+    go('wheel');
+    wheelAngle = -(3 * (Math.PI * 2 / 6) + (Math.PI * 2 / 6) / 2);
+    drawWheel();
+    wheelWinner = 'Diego';
+    $('wheel-val').textContent = 'Diego';
+    $('wheel-result').classList.add('show');
+    $('wheel-remove').style.display = 'block';
+    $('wheel-share').style.display = 'block';
+  } else if (demo === 'bingo') {
+    go('bingo');
+    bingoDrawn = [7, 18, 23, 34, 41, 47, 52, 58, 63, 69, 72, 14];
+    $('bingo-letter').textContent = 'B';
+    $('bingo-num').textContent = '14';
+    renderBingo();
+  } else if (demo === 'teams') {
+    $('teams-list').value = ['Ana','Bruno','Carla','Diego','Elisa','Felipe','Gabriel','Helena',
+      'Igor','Julia','Kaique','Larissa','Miguel','Nina'].join('\n');
+    syncTeamPlayers();
+    teamsPlayers[0].seed = true; teamsPlayers[3].seed = true; teamsPlayers[7].seed = true;
+    teamsMode = 'teams'; teamsValue.teams = 3;
+    setTeamsMode('teams');
+    go('teams');
+  } else if (demo === 'teams-result') {
+    $('teams-list').value = ['Ana','Bruno','Carla','Diego','Elisa','Felipe','Gabriel','Helena',
+      'Igor','Julia','Kaique','Larissa','Miguel','Nina'].join('\n');
+    syncTeamPlayers();
+    teamsPlayers[0].seed = true; teamsPlayers[3].seed = true; teamsPlayers[7].seed = true;
+    teamsMode = 'teams'; teamsValue.teams = 3;
+    $('teams-captains').checked = true;
+    setTeamsMode('teams');
+    go('teams');
+    drawTeamsUI();
+  } else if (demo === 'secret') {
+    $('secret-event').value = 'Natal da família';
+    $('secret-list').value = ['Maria','João','Ana','Bruno','Carla','Diego','Elisa','Felipe'].join('\n');
+    secretGroups = [
+      { label: 'Família', members: ['Maria', 'João'] },
+      { label: 'Casal', members: ['Ana', 'Bruno'] }
+    ];
+    secretRules = [{ a: 'Carla', b: 'Diego', both: true }];
+    go('secret');
+    refreshSecret();
+  } else if (demo === 'secret-send') {
+    $('secret-event').value = 'Natal da família';
+    secretEventName = 'Natal da família';
+    secretPairs = [
+      { giver: 'Maria', receiver: 'Ana' }, { giver: 'João', receiver: 'Bruno' },
+      { giver: 'Ana', receiver: 'Carla' }, { giver: 'Bruno', receiver: 'Diego' },
+      { giver: 'Carla', receiver: 'Elisa' }, { giver: 'Diego', receiver: 'Felipe' },
+      { giver: 'Elisa', receiver: 'Maria' }, { giver: 'Felipe', receiver: 'João' }
+    ];
+    secretShared = { 'Maria': true, 'João': true };
+    renderSecretSend();
+    go('secret-send');
+  } else if (demo === 'reveal') {
+    revealData = { event: 'Natal da família', participant: 'Ana', secret: 'Bruno', salt: 'demo' };
+    showRevealScreen();
+  }
+})();
+</script>
+</body>
+</html>
