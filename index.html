@@ -19,7 +19,8 @@
       linear-gradient(160deg,#1b0b38 0%,#14092b 55%,#0d0620 100%);
     background-attachment:fixed;
   }
-  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 104px}
+  /* padding-bottom volta a 104px quando o banner AdMob for ativado */
+  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 32px}
   .screen{display:none;animation:fade .25s ease}
   .screen.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -49,11 +50,13 @@
   .pill.pro{background:linear-gradient(92deg,#7c3aed,#db2777 60%,#ea580c);border:none}
   .pill:active{transform:scale(.97)}
   .disclaimer{color:#a99bd6;font-size:13px;line-height:1.5;text-align:center;margin:20px 8px 0}
+  /* Espaço reservado para o banner AdMob futuro: oculto nesta versão
+     (sem anúncios). Para ativar, voltar display para flex aqui e em go(). */
   .adslot{
     position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));
     width:min(484px,calc(100% - 24px));min-height:60px;border-radius:16px;z-index:20;
     border:2px dashed rgba(255,255,255,.32);background:rgba(20,9,43,.88);
-    display:flex;align-items:center;justify-content:center;color:#cbbcf5;font-size:15px;font-weight:600;
+    display:none;align-items:center;justify-content:center;color:#cbbcf5;font-size:15px;font-weight:600;
     backdrop-filter:blur(6px);
   }
   .topbar{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
@@ -129,6 +132,18 @@
   }
   .bingo-ball .letter{font-size:20px;font-weight:900;letter-spacing:2px}
   .bingo-ball .num{font-size:52px;font-weight:900;line-height:1}
+  .bingo-stage{position:relative;width:min(340px,92vw);margin:2px auto 4px}
+  .bingo-globe{display:block;width:100%;height:auto;touch-action:none;cursor:grab;
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:28px}
+  .bingo-globe:active{cursor:grabbing}
+  .bingo-stage .bingo-ball{
+    position:absolute;right:-4px;bottom:18px;width:104px;height:104px;margin:0;z-index:2;
+    border:4px solid rgba(255,255,255,.55);
+  }
+  .bingo-stage .bingo-ball .letter{font-size:17px}
+  .bingo-stage .bingo-ball .num{font-size:46px}
+  .bingo-ball.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+  .bingo-drag-hint{text-align:center;margin-top:0}
   .bingo-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
   .bingo-grid span{
     aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;
@@ -256,7 +271,7 @@
   .linkbtn{background:none;border:none;color:#f9a8d4;font:inherit;font-size:16px;font-weight:800;
     text-decoration:underline;cursor:pointer;padding:12px;display:block;margin:0 auto}
   @media (prefers-reduced-motion: reduce){
-    .screen,.result.show,.teamcard,.coin.flip,.rolling{animation:none!important}
+    .screen,.result.show,.teamcard,.coin.flip,.rolling,.bingo-ball.pop{animation:none!important}
     .mode,.bigbtn,.pill,.ghostbtn{transition:none}
   }
 </style>
@@ -337,7 +352,7 @@
       <button class="pill" onclick="go('history')"><svg><use href="#i-clock"/></svg>Histórico</button>
       <button class="pill pro" onclick="go('pro')"><svg><use href="#i-star"/></svg>Sorteia Aí Pro</button>
     </div>
-    <p class="disclaimer">Ferramenta de sorteio para uso recreativo e organização. Não realiza apostas, não distribui prêmios nem dinheiro. Versão de teste 0.2.0.</p>
+    <p class="disclaimer">Ferramenta de sorteio para uso recreativo e organização. Não realiza apostas, não distribui prêmios nem dinheiro. Versão de teste 0.3.0.</p>
   </section>
 
   <!-- NOMES -->
@@ -507,7 +522,12 @@
   <!-- BINGO -->
   <section class="screen" id="scr-bingo">
     <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1><svg style="color:#fdba74"><use href="#i-bingo"/></svg>Bingo</h1></div>
-    <div class="bingo-ball"><span class="letter" id="bingo-letter">•</span><span class="num" id="bingo-num">?</span></div>
+    <div class="bingo-stage">
+      <canvas class="bingo-globe" id="bingo-globe" width="340" height="356" role="img"
+        aria-label="Globo de sorteio do bingo com bolinhas coloridas. Arraste com o dedo para mexer o globo."></canvas>
+      <div class="bingo-ball" id="bingo-hero"><span class="letter" id="bingo-letter">•</span><span class="num" id="bingo-num">?</span></div>
+    </div>
+    <p class="hint bingo-drag-hint">Arraste o globo com o dedo para misturar as pedras.</p>
     <p class="hint" style="text-align:center" id="bingo-last">Toque em sortear para tirar a primeira pedra.</p>
     <button class="bigbtn" id="bingo-draw" onclick="drawBingoUI()">Sortear pedra</button>
     <button class="ghostbtn" onclick="resetBingo()">Reiniciar bingo</button>
@@ -928,12 +948,15 @@ function go(name) {
   $('scr-' + name).classList.add('active');
   currentScreen = name;
   window.scrollTo(0, 0);
-  // Anúncio (placeholder) só na home; nunca na revelação nem nos fluxos.
-  $('adslot').style.display = (name === 'home') ? 'flex' : 'none';
+  // Sem anúncios nesta versão: espaço do banner fica oculto em todas as
+  // telas. Quando o AdMob entrar, mostrar só na home ('flex' se home),
+  // nunca na revelação do amigo secreto nem nos fluxos de sorteio.
+  $('adslot').style.display = 'none';
   if (name === 'history') renderHistory();
   if (name === 'wheel') drawWheel();
   if (name === 'teams') refreshTeams();
   if (name === 'secret') refreshSecret();
+  if (typeof bingoGlobeScreen === 'function') bingoGlobeScreen(name === 'bingo');
 }
 window.__handleBack = function () {
   if (currentScreen === 'secret-send' || currentScreen === 'pass') { go('secret'); return true; }
@@ -1753,8 +1776,305 @@ function checkSecretHash() {
 }
 window.addEventListener('hashchange', checkSecretHash);
 
-/* BINGO */
+/* BINGO — globo de sorteio interativo (canvas, física leve, sem dependências) */
 var bingoDrawn = [];
+var bingoDrawing = false;
+var BINGO_COLORS = ['#38bdf8', '#f472b6', '#a78bfa', '#4ade80', '#fb923c'];
+var bingoGlobe = {
+  balls: [], raf: 0, last: 0, angle: 0, angVel: 0, tilt: 0, tiltVel: 0,
+  dragging: false, pointerId: null, lastX: 0, lastY: 0, lastT: 0, velX: 0, velY: 0,
+  shakeUntil: 0, drawAnim: null, active: false, ready: false, settled: true
+};
+var BINGO_W = 340, BINGO_H = 356, BINGO_CX = 158, BINGO_CY = 150, BINGO_R = 128;
+
+function bingoBallColor(n) { return BINGO_COLORS[Math.min(4, Math.floor((n - 1) / 15))]; }
+function bingoRemaining() {
+  var remaining = [];
+  for (var n = 1; n <= 75; n++) if (bingoDrawn.indexOf(n) < 0) remaining.push(n);
+  return remaining;
+}
+/* No máximo 28 bolinhas visíveis (representam as pedras restantes), para
+   rodar leve em aparelhos fracos. */
+function syncBingoBalls() {
+  var remaining = bingoRemaining();
+  var visible = Math.min(28, remaining.length);
+  var balls = bingoGlobe.balls;
+  while (balls.length > visible) balls.pop();
+  for (var i = 0; i < visible; i++) {
+    var n = remaining[Math.floor(i * remaining.length / Math.max(1, visible))];
+    if (!balls[i]) {
+      var col = i % 7, row = Math.floor(i / 7);
+      balls[i] = {
+        x: BINGO_CX - 78 + col * 26 + (row % 2) * 8 + Math.sin(i * 12.9898) * 5,
+        y: BINGO_CY + 84 - row * 27 + Math.cos(i * 7.233) * 4,
+        vx: Math.sin(i * 3.7) * 26, vy: -Math.abs(Math.cos(i * 5.1)) * 34, r: 14.5, n: n
+      };
+    }
+    balls[i].n = n;
+  }
+}
+function sizeBingoCanvas() {
+  var canvas = $('bingo-globe');
+  if (!canvas) return null;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var w = Math.round(BINGO_W * dpr), h = Math.round(BINGO_H * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function drawBingoBall(ctx, x, y, r, n, label) {
+  var color = bingoBallColor(n);
+  var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.15, x, y, r);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, color); g.addColorStop(1, color);
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, r * 0.58, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.fill();
+  ctx.fillStyle = '#2e1065'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 ' + Math.max(9, r * (label && label.length > 2 ? 0.52 : 0.72)) + 'px system-ui, sans-serif';
+  ctx.fillText(label || String(n), x, y + 0.5);
+}
+function drawBingoGlobe(now) {
+  var ctx = sizeBingoCanvas();
+  if (!ctx) return;
+  ctx.clearRect(0, 0, BINGO_W, BINGO_H);
+  /* sombra e base do globo */
+  ctx.beginPath(); ctx.ellipse(170, 342, 112, 12, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(0,0,0,.38)'; ctx.fill();
+  var baseGrad = ctx.createLinearGradient(60, 292, 280, 344);
+  baseGrad.addColorStop(0, '#7c3aed'); baseGrad.addColorStop(0.55, '#db2777'); baseGrad.addColorStop(1, '#f97316');
+  ctx.fillStyle = baseGrad;
+  ctx.beginPath();
+  ctx.moveTo(142, 272); ctx.lineTo(198, 272); ctx.lineTo(214, 308); ctx.lineTo(126, 308); ctx.closePath(); ctx.fill();
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(82, 306, 176, 30, 15); else ctx.rect(82, 306, 176, 30);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.28)';
+  ctx.beginPath(); ctx.ellipse(170, 309, 72, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.save();
+  ctx.translate(BINGO_CX, BINGO_CY + BINGO_R);
+  ctx.rotate(bingoGlobe.tilt * 0.045);
+  ctx.translate(-BINGO_CX, -(BINGO_CY + BINGO_R));
+  /* vidro */
+  var glass = ctx.createRadialGradient(BINGO_CX - 48, BINGO_CY - 58, 18, BINGO_CX, BINGO_CY, BINGO_R + 8);
+  glass.addColorStop(0, 'rgba(255,255,255,.30)');
+  glass.addColorStop(0.45, 'rgba(196,181,253,.13)');
+  glass.addColorStop(1, 'rgba(124,58,237,.22)');
+  ctx.beginPath(); ctx.arc(BINGO_CX, BINGO_CY, BINGO_R, 0, Math.PI * 2);
+  ctx.fillStyle = glass; ctx.fill();
+  /* bolinhas recortadas pelo vidro */
+  ctx.save();
+  ctx.beginPath(); ctx.arc(BINGO_CX, BINGO_CY, BINGO_R - 3, 0, Math.PI * 2); ctx.clip();
+  bingoGlobe.balls.forEach(function (b) { drawBingoBall(ctx, b.x, b.y, b.r, b.n); });
+  ctx.restore();
+  /* meridianos girando com o arrasto */
+  ctx.strokeStyle = 'rgba(255,255,255,.34)'; ctx.lineWidth = 2;
+  for (var i = 0; i < 3; i++) {
+    var rx = Math.max(5, BINGO_R * Math.abs(Math.cos(bingoGlobe.angle + i * Math.PI / 3)));
+    ctx.beginPath(); ctx.ellipse(BINGO_CX, BINGO_CY, rx, BINGO_R, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.ellipse(BINGO_CX, BINGO_CY, BINGO_R, BINGO_R * 0.34, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,.20)'; ctx.stroke();
+  /* aro, tampa e brilho */
+  ctx.beginPath(); ctx.arc(BINGO_CX, BINGO_CY, BINGO_R, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,.72)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(BINGO_CX, BINGO_CY, BINGO_R - 5, Math.PI * 1.08, Math.PI * 1.52);
+  ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.fillStyle = baseGrad;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(BINGO_CX - 34, BINGO_CY - BINGO_R - 13, 68, 24, 11);
+  else ctx.rect(BINGO_CX - 34, BINGO_CY - BINGO_R - 13, 68, 24);
+  ctx.fill();
+  ctx.restore();
+
+  /* pedra saindo do globo em direção ao resultado herói */
+  var anim = bingoGlobe.drawAnim;
+  if (anim && anim.phase === 'emerge') {
+    var t = Math.min(1, (now - anim.start) / 560);
+    var ease = 1 - Math.pow(1 - t, 3);
+    var sx = BINGO_CX, sy = BINGO_CY - BINGO_R + 8;
+    var ex = 288, ey = 286;
+    var x = sx + (ex - sx) * ease;
+    var y = sy + (ey - sy) * ease - Math.sin(ease * Math.PI) * 54;
+    var r = 19 + 31 * ease;
+    ctx.save();
+    ctx.shadowColor = 'rgba(219,39,119,.65)'; ctx.shadowBlur = 24;
+    drawBingoBall(ctx, x, y, r, anim.picked, bingoLetter(anim.picked) + '-' + anim.picked);
+    ctx.restore();
+  }
+}
+function bingoImpulse(dx, dy, strength) {
+  bingoGlobe.balls.forEach(function (b) {
+    var rx = b.x - BINGO_CX, ry = b.y - BINGO_CY;
+    b.vx += (dx * 2.4 - ry * dx * 0.028) * strength;
+    b.vy += (dy * 2.0 + rx * dx * 0.016 - Math.abs(dx) * 0.55) * strength;
+  });
+  bingoGlobe.settled = false;
+}
+function stepBingoGlobe(now) {
+  bingoGlobe.raf = 0;
+  if (!bingoGlobe.active || document.hidden) return;
+  var dt = Math.min(0.033, Math.max(0.001, (now - (bingoGlobe.last || now)) / 1000));
+  bingoGlobe.last = now;
+  var shaking = now < bingoGlobe.shakeUntil;
+  if (shaking) {
+    bingoGlobe.angle += Math.sin(now / 34) * 0.055;
+    bingoGlobe.tilt = Math.sin(now / 47) * 0.85;
+    if (Math.random() < 0.55) bingoImpulse((Math.random() - 0.5) * 15, -Math.random() * 9, 0.32);
+  } else if (!bingoGlobe.dragging) {
+    bingoGlobe.angle += bingoGlobe.angVel * dt;
+    bingoGlobe.angVel *= Math.pow(0.12, dt);
+    bingoGlobe.tilt += bingoGlobe.tiltVel * dt;
+    bingoGlobe.tiltVel += (-bingoGlobe.tilt * 26 - bingoGlobe.tiltVel * 5.5) * dt;
+    if (Math.abs(bingoGlobe.angVel) > 0.25) bingoImpulse(bingoGlobe.angVel * 1.7, 0, dt * 2.4);
+  }
+  var maxSpeed = 0;
+  bingoGlobe.balls.forEach(function (b) {
+    b.vy += 880 * dt;
+    b.vx *= Math.pow(0.45, dt); b.vy *= Math.pow(0.72, dt);
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    var dx = b.x - BINGO_CX, dy = b.y - BINGO_CY;
+    var dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+    var limit = BINGO_R - b.r - 3;
+    if (dist > limit) {
+      var nx = dx / dist, ny = dy / dist;
+      b.x = BINGO_CX + nx * limit; b.y = BINGO_CY + ny * limit;
+      var vn = b.vx * nx + b.vy * ny;
+      if (vn > 0) {
+        b.vx -= 1.62 * vn * nx; b.vy -= 1.62 * vn * ny;
+        b.vx *= 0.94; b.vy *= 0.94;
+      }
+    }
+    maxSpeed = Math.max(maxSpeed, Math.abs(b.vx), Math.abs(b.vy));
+  });
+  /* colisão simples entre bolinhas (máx. 28, custo baixo) */
+  for (var i = 0; i < bingoGlobe.balls.length; i++) {
+    for (var j = i + 1; j < bingoGlobe.balls.length; j++) {
+      var a = bingoGlobe.balls[i], c = bingoGlobe.balls[j];
+      var px = c.x - a.x, py = c.y - a.y;
+      var min = a.r + c.r, d2 = px * px + py * py;
+      if (d2 > 0.01 && d2 < min * min) {
+        var d = Math.sqrt(d2), ux = px / d, uy = py / d, overlap = (min - d) / 2;
+        a.x -= ux * overlap; a.y -= uy * overlap;
+        c.x += ux * overlap; c.y += uy * overlap;
+        var rel = (c.vx - a.vx) * ux + (c.vy - a.vy) * uy;
+        if (rel < 0) {
+          var impulse = -rel * 0.58;
+          a.vx -= impulse * ux; a.vy -= impulse * uy;
+          c.vx += impulse * ux; c.vy += impulse * uy;
+        }
+      }
+    }
+  }
+  var anim = bingoGlobe.drawAnim;
+  if (anim && anim.phase === 'shake' && now >= bingoGlobe.shakeUntil) {
+    anim.phase = 'emerge'; anim.start = now;
+  } else if (anim && anim.phase === 'emerge' && now - anim.start >= 560) {
+    var picked = anim.picked;
+    bingoGlobe.drawAnim = null;
+    finishBingoDraw(picked);
+  }
+  drawBingoGlobe(now);
+  var moving = bingoGlobe.dragging || shaking || !!bingoGlobe.drawAnim ||
+    maxSpeed > 14 || Math.abs(bingoGlobe.angVel) > 0.08 || Math.abs(bingoGlobe.tilt) > 0.02;
+  bingoGlobe.settled = !moving;
+  if (moving) bingoGlobe.raf = requestAnimationFrame(stepBingoGlobe);
+}
+function wakeBingoGlobe() {
+  if (!bingoGlobe.active || document.hidden || bingoGlobe.raf) return;
+  bingoGlobe.last = performance.now();
+  bingoGlobe.raf = requestAnimationFrame(stepBingoGlobe);
+}
+function bingoGlobeScreen(isBingo) {
+  bingoGlobe.active = !!isBingo;
+  if (!isBingo) {
+    if (bingoGlobe.raf) cancelAnimationFrame(bingoGlobe.raf);
+    bingoGlobe.raf = 0;
+    return;
+  }
+  syncBingoBalls();
+  drawBingoGlobe(performance.now());
+  if (!reducedMotion) wakeBingoGlobe();
+}
+function initBingoGlobe() {
+  if (bingoGlobe.ready) return;
+  var canvas = $('bingo-globe');
+  if (!canvas) return;
+  bingoGlobe.ready = true;
+  syncBingoBalls();
+  drawBingoGlobe(performance.now());
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  canvas.addEventListener('pointerdown', function (e) {
+    if (bingoDrawing) return;
+    e.preventDefault();
+    bingoGlobe.dragging = true;
+    bingoGlobe.pointerId = e.pointerId;
+    bingoGlobe.lastX = e.clientX; bingoGlobe.lastY = e.clientY;
+    bingoGlobe.lastT = performance.now();
+    bingoGlobe.velX = 0; bingoGlobe.velY = 0;
+    bingoGlobe.angVel = 0; bingoGlobe.tiltVel = 0;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    wakeBingoGlobe();
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!bingoGlobe.dragging || e.pointerId !== bingoGlobe.pointerId) return;
+    e.preventDefault();
+    var now = performance.now();
+    var dx = e.clientX - bingoGlobe.lastX;
+    var dy = e.clientY - bingoGlobe.lastY;
+    var dt = Math.max(1, now - bingoGlobe.lastT);
+    bingoGlobe.velX = bingoGlobe.velX * 0.65 + (dx / dt) * 0.35;
+    bingoGlobe.velY = bingoGlobe.velY * 0.65 + (dy / dt) * 0.35;
+    bingoGlobe.lastX = e.clientX; bingoGlobe.lastY = e.clientY; bingoGlobe.lastT = now;
+    bingoGlobe.angle += dx * 0.014;
+    bingoGlobe.tilt = Math.max(-1, Math.min(1, bingoGlobe.tilt + dx * 0.006));
+    bingoImpulse(dx, dy, reducedMotion ? 0.35 : 1);
+    if (reducedMotion) drawBingoGlobe(now); else wakeBingoGlobe();
+  });
+  function endDrag(e) {
+    if (!bingoGlobe.dragging || e.pointerId !== bingoGlobe.pointerId) return;
+    bingoGlobe.dragging = false;
+    bingoGlobe.pointerId = null;
+    if (!reducedMotion) {
+      bingoGlobe.angVel = Math.max(-9, Math.min(9, bingoGlobe.velX * 11));
+      bingoGlobe.tiltVel = Math.max(-5, Math.min(5, bingoGlobe.velX * 4));
+      bingoImpulse(bingoGlobe.velX * 9, bingoGlobe.velY * 7, 0.75);
+      wakeBingoGlobe();
+    } else {
+      bingoGlobe.tilt = 0;
+      drawBingoGlobe(performance.now());
+    }
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (bingoGlobe.raf) cancelAnimationFrame(bingoGlobe.raf);
+      bingoGlobe.raf = 0;
+    } else if (bingoGlobe.active) {
+      drawBingoGlobe(performance.now());
+      if (!reducedMotion) wakeBingoGlobe();
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (bingoGlobe.active) drawBingoGlobe(performance.now());
+  });
+}
+/* Estado resumido para testes automatizados (sem expor dados do usuário). */
+window.__bingoGlobeState = function () {
+  return {
+    balls: bingoGlobe.balls.length,
+    angle: bingoGlobe.angle,
+    tilt: bingoGlobe.tilt,
+    dragging: bingoGlobe.dragging,
+    drawing: bingoDrawing,
+    checksum: Math.round(bingoGlobe.balls.reduce(function (sum, b) {
+      return sum + b.x * 3 + b.y * 7 + b.vx + b.vy;
+    }, 0))
+  };
+};
+
 function renderBingo() {
   var grid = $('bingo-grid'); grid.innerHTML = '';
   for (var n = 1; n <= 75; n++) {
@@ -1768,29 +2088,52 @@ function renderBingo() {
   $('bingo-last').textContent = bingoDrawn.length
     ? 'Últimas pedras: ' + last.map(function (n) { return bingoLetter(n) + '-' + n; }).join('  •  ')
     : 'Toque em sortear para tirar a primeira pedra.';
-  $('bingo-draw').disabled = bingoDrawn.length >= 75;
-  $('bingo-draw').textContent = bingoDrawn.length >= 75 ? 'Todas as pedras saíram!' : 'Sortear pedra';
+  $('bingo-draw').disabled = bingoDrawing || bingoDrawn.length >= 75;
+  $('bingo-draw').textContent = bingoDrawn.length >= 75 ? 'Todas as pedras saíram!'
+    : (bingoDrawing ? 'Misturando…' : 'Sortear pedra');
+  syncBingoBalls();
+  if (bingoGlobe.active) drawBingoGlobe(performance.now());
 }
-function drawBingoUI() {
-  if (bingoDrawn.length >= 75) return;
-  var remaining = [];
-  for (var n = 1; n <= 75; n++) if (bingoDrawn.indexOf(n) < 0) remaining.push(n);
-  var picked = remaining[randInt(0, remaining.length - 1)];
+function finishBingoDraw(picked) {
   bingoDrawn.push(picked);
+  bingoDrawing = false;
   $('bingo-letter').textContent = bingoLetter(picked);
   $('bingo-num').textContent = picked;
+  var hero = $('bingo-hero');
+  hero.classList.remove('pop'); void hero.offsetWidth; hero.classList.add('pop');
   vibrate(25);
   renderBingo();
+  if (!reducedMotion) wakeBingoGlobe();
   if (bingoDrawn.length === 1 || bingoDrawn.length % 10 === 0 || bingoDrawn.length === 75) {
     addHistory('Bingo', bingoDrawn.length + ' pedras: ' +
       bingoDrawn.map(function (n) { return bingoLetter(n) + '-' + n; }).join(', '));
   }
 }
+function drawBingoUI() {
+  if (bingoDrawing || bingoDrawn.length >= 75) return;
+  var remaining = bingoRemaining();
+  var picked = remaining[randInt(0, remaining.length - 1)];
+  if (reducedMotion) { finishBingoDraw(picked); return; }
+  bingoDrawing = true;
+  renderBingo();
+  var now = performance.now();
+  bingoGlobe.shakeUntil = now + 880;
+  bingoGlobe.drawAnim = { phase: 'shake', start: now, picked: picked };
+  bingoImpulse(10, -8, 0.8);
+  vibrate([18, 35, 18]);
+  wakeBingoGlobe();
+}
 function resetBingo() {
   bingoDrawn = [];
+  bingoDrawing = false;
+  bingoGlobe.drawAnim = null;
+  bingoGlobe.shakeUntil = 0;
+  bingoGlobe.angle = 0; bingoGlobe.angVel = 0; bingoGlobe.tilt = 0; bingoGlobe.tiltVel = 0;
+  bingoGlobe.balls = [];
   $('bingo-letter').textContent = '•';
   $('bingo-num').textContent = '?';
   renderBingo();
+  if (!reducedMotion) { bingoImpulse(6, -5, 0.55); wakeBingoGlobe(); }
   toast('Bingo reiniciado 🎱');
 }
 
@@ -1899,6 +2242,7 @@ function clearHistory() {
   syncTeamPlayers();
   refreshSecret();
   renderBingo();
+  initBingoGlobe();
   renderDice([3, 5], false);
   drawWheel();
 
